@@ -1,0 +1,189 @@
+media:
+  input: assets
+  output: assets
+
+content:
+  - name: providers
+    label: Resource Entries
+    type: file
+    path: data/providers.json
+    list: true
+    fields:
+      - name: Provider_Name
+        label: Provider Name
+        type: string
+        required: true
+      - name: Category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Clothing
+            - Culturally Specific
+            - Day Services
+            - Detox
+            - Domestic Violence
+            - Employment & Training
+            - Food/Meals
+            - Gender-Identity/LGBTQIA+ Specific
+            - Harm Reduction
+            - Health Care
+            - Housing Services
+            - Legal Resources
+            - Mental Health Resources
+            - Pet Care
+            - Recovery/Treatment
+            - STD/HIV/AIDS
+            - Shelters
+            - Utility/Rent Assistance
+            - Veterans Services
+            - Youth Services
+      - name: Sub_Area
+        label: Sub-Area (Food/Meals Neighborhood)
+        type: string
+      - name: Hours
+        label: Hours
+        type: string
+      - name: Phone
+        label: Phone
+        type: string
+      - name: Address
+        label: Address
+        type: string
+      - name: Website
+        label: Website URL
+        type: string
+      - name: Email
+        label: Email
+        type: string
+      - name: Description
+        label: Description
+        type: text
+      - name: Status
+        label: Status
+        type: select
+        default: Active
+        options:
+          values:
+            - Active
+            - Verify
+            - Closed
+      - name: Last_Updated
+        label: Last Updated (YYYY-MM-DD)
+        type: string
+
+  - name: site-copy
+    label: Site Copy & Text
+    type: file
+    path: data/site-copy.json
+    fields:
+      - name: pageTitle
+        label: Browser Tab Title
+        type: string
+        required: true
+      - name: metaDescription
+        label: Search Description (SEO)
+        type: text
+      - name: heroTitle
+        label: Header Title
+        type: string
+        required: true
+      - name: heroSubtitle
+        label: Header Subtitle
+        type: string
+      - name: noticeLabel
+        label: Notice Banner Label
+        type: string
+      - name: noticeBody
+        label: Notice Banner Message
+        type: text
+      - name: noticeEmail
+        label: Notice Contact Email
+        type: string
+      - name: noticeClosing
+        label: Notice Closing Line
+        type: string
+      - name: searchPlaceholder
+        label: Search Box Placeholder
+        type: string
+      - name: tocTitle
+        label: Table of Contents Heading
+        type: string
+      - name: tocHint
+        label: Table of Contents Hint
+        type: string
+      - name: footerTitle
+        label: Footer Title
+        type: string
+      - name: footerOrg
+        label: Footer Organization Line
+        type: string
+      - name: footerContactLabel
+        label: Footer Contact Label
+        type: string
+      - name: footerEmail
+        label: Footer Contact Email
+        type: string
+
+  - name: theme
+    label: Theme & Layout Toggles
+    type: file
+    path: data/theme.json
+    fields:
+      - name: logoPath
+        label: Logo Image
+        type: image
+      - name: logoAlt
+        label: Logo Alt Text
+        type: string
+      - name: primaryColor
+        label: Primary Color (Hex, e.g. #397F92)
+        type: string
+      - name: primaryDarkColor
+        label: Primary Dark Color (Hex, e.g. #285F6E)
+        type: string
+      - name: primaryDeepColor
+        label: Primary Deep Text Color (Hex, e.g. #1D4652)
+        type: string
+      - name: accentColor
+        label: Accent Color (Hex, e.g. #618B4A)
+        type: string
+      - name: accentDarkColor
+        label: Accent Dark Color (Hex, e.g. #496B37)
+        type: string
+      - name: backgroundColor
+        label: Page Background Color (Hex, e.g. #F4F7F6)
+        type: string
+      - name: fontPreset
+        label: Font Style Preset
+        type: select
+        default: montserrat-opensans
+        options:
+          values:
+            - name: montserrat-opensans
+              label: Montserrat + Open Sans (Default)
+            - name: nunito-sourcesans
+              label: Nunito + Source Sans 3 (Rounded)
+            - name: system-clean
+              label: System Sans-Serif (Fastest Load)
+      - name: showLogoBar
+        label: Show Logo Bar
+        type: boolean
+        default: true
+      - name: showHeroStats
+        label: Show Header Count Pills
+        type: boolean
+        default: true
+      - name: showNoticeBanner
+        label: Show Notice Banner
+        type: boolean
+        default: true
+      - name: showQuickFilters
+        label: Show Quick Filter Chips
+        type: boolean
+        default: true
+      - name: showFoodSubareas
+        label: Group Food/Meals by Neighborhood
+        type: boolean
+        default: true

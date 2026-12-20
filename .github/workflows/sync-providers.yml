@@ -1,0 +1,75 @@
+name: Sync Providers Data (xlsx <-> json)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - data/providers.xlsx
+      - data/providers.json
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Detect which file changed
+        id: detect
+        shell: bash
+        run: |
+          CHANGED="$(git diff --name-only HEAD~1 HEAD -- data/providers.xlsx data/providers.json || true)"
+          echo "Changed files: $CHANGED"
+          XLSX_CHANGED=false
+          JSON_CHANGED=false
+          if echo "$CHANGED" | grep -qx "data/providers.xlsx"; then
+            XLSX_CHANGED=true
+          fi
+          if echo "$CHANGED" | grep -qx "data/providers.json"; then
+            JSON_CHANGED=true
+          fi
+          echo "xlsx=$XLSX_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "json=$JSON_CHANGED" >> "$GITHUB_OUTPUT"
+
+      - name: Guard against simultaneous edits
+        if: steps.detect.outputs.xlsx == 'true' && steps.detect.outputs.json == 'true'
+        run: |
+          echo "::warning::Both data/providers.xlsx and data/providers.json changed in the same commit. Skipping automatic sync to avoid overwriting edits."
+          exit 0
+
+      - name: Set up Python
+        if: steps.detect.outputs.xlsx != steps.detect.outputs.json
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        if: steps.detect.outputs.xlsx != steps.detect.outputs.json
+        run: pip install openpyxl
+
+      - name: Sync xlsx -> json
+        if: steps.detect.outputs.xlsx == 'true' && steps.detect.outputs.json == 'false'
+        run: python3 scripts/sync_providers.py xlsx-to-json
+
+      - name: Sync json -> xlsx
+        if: steps.detect.outputs.json == 'true' && steps.detect.outputs.xlsx == 'false'
+        run: python3 scripts/sync_providers.py json-to-xlsx
+
+      - name: Commit synced file
+        if: steps.detect.outputs.xlsx != steps.detect.outputs.json
+        run: |
+          if git diff --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/providers.json data/providers.xlsx
+          git commit -m "chore: sync providers data [skip ci]"
+          git push

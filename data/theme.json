@@ -1,0 +1,16 @@
+{
+  "logoPath": "assets/bhrc-logo.png",
+  "logoAlt": "BHRC — Behavioral Health Resource Center",
+  "primaryColor": "#397F92",
+  "primaryDarkColor": "#285F6E",
+  "primaryDeepColor": "#1D4652",
+  "accentColor": "#618B4A",
+  "accentDarkColor": "#496B37",
+  "backgroundColor": "#F4F7F6",
+  "fontPreset": "montserrat-opensans",
+  "showLogoBar": true,
+  "showHeroStats": true,
+  "showNoticeBanner": true,
+  "showQuickFilters": true,
+  "showFoodSubareas": true
+}
