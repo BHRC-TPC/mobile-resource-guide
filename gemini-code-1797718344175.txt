@@ -1,0 +1,11 @@
+bhrc-mobile-resource-guide/
+├── .github/workflows/deploy.yml   # GitHub Pages auto-deploy workflow
+├── .gitignore
+├── README.md                      # Maintenance instructions
+├── assets/                        # Drop your BHRC logo PNG/SVG here
+├── data/
+│   ├── providers.xlsx             # Master spreadsheet (138 entries + Summary tab)
+│   └── providers.json             # Auto-generated JSON export
+├── index.html                     # Mobile-first web app (v1)
+└── scripts/
+    └── build.py                   # Syncs providers.xlsx → index.html & providers.json
