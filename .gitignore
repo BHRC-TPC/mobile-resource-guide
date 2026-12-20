@@ -1,0 +1,10 @@
+# Local Tier-1 visual editor (GrapesJS) — kept out of origin/main
+studio/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

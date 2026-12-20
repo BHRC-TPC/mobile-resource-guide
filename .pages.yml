@@ -7,7 +7,10 @@ content:
     label: Resource Entries
     type: file
     path: data/providers.json
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{Provider_Name} ({Category})"
     fields:
       - name: Provider_Name
         label: Provider Name
