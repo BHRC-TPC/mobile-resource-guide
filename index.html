@@ -3,230 +3,1531 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BHRC Mobile Resource Guide</title>
+  <meta name="description" content="BHRC Mobile Resource Guide — Behavioral Health Resource Center & The Peer Company. Searchable directory of Portland Metro community resources." />
+  <meta name="theme-color" content="#397F92" />
+  <title>BHRC Mobile Resource Guide | Behavioral Health Resource Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bhrc-teal: #2B7A8B;
-      --bhrc-teal-dark: #1E5966;
-      --bhrc-green: #5E8C4A;
-      --bg: #F6F9F8;
-      --card: #FFFFFF;
-      --text: #1F2933;
-      --muted: #52606D;
-      --border: #D9E2EC;
+      /* Official BHRC Brand Palette (sampled from docx & logo) */
+      --bhrc-teal: #397F92;
+      --bhrc-teal-dark: #285F6E;
+      --bhrc-teal-deep: #1D4652;
+      --bhrc-teal-soft: #EAF3F6;
+      --bhrc-green: #618B4A;
+      --bhrc-green-dark: #496B37;
+      --bhrc-green-soft: #EEF4EA;
+      --bhrc-sage: #AFBC88;
+
+      /* Neutrals */
+      --bg: #F4F7F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F9FBFA;
+      --text: #1E2933;
+      --text-soft: #435361;
+      --muted: #5C6D7A;
+      --border: #D5E0E3;
+      --border-strong: #B8C9CE;
+
+      /* Status */
+      --warn-bg: #FFF6DC;
+      --warn-border: #E5B94C;
+      --warn-text: #745000;
+      --mark-bg: #FFF0A6;
+      --mark-text: #1F2933;
+
+      /* Radii & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(29, 70, 82, 0.07);
+      --shadow-md: 0 4px 14px rgba(29, 70, 82, 0.10);
+      --shadow-fab: 0 6px 18px rgba(29, 70, 82, 0.28);
+
+      /* Layout */
+      --max-w: 840px;
+      --sticky-offset: 78px;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 84px;
+      line-height: 1.55;
+      padding-bottom: 92px;
     }
-    header {
-      background: var(--bhrc-teal);
+
+    h1, h2, h3, .font-display {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    a {
+      color: var(--bhrc-teal-dark);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid rgba(57, 127, 146, 0.45);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--bhrc-teal-deep);
       color: #fff;
-      padding: 18px 16px 14px;
+      padding: 10px 16px;
+      z-index: 2000;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 0 0 8px 0;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* Brand Header */
+    .brand-bar {
+      background: #FFFFFF;
+      padding: 14px 16px 12px;
       text-align: center;
-      border-bottom: 4px solid var(--bhrc-green);
+      border-bottom: 1px solid var(--border);
     }
-    header h1 {
+
+    .brand-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: auto;
+      width: min(215px, 60vw);
+      max-height: 148px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--bhrc-teal) 0%, var(--bhrc-teal-dark) 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 22px;
+      text-align: center;
+      border-bottom: 5px solid var(--bhrc-green);
+      position: relative;
+    }
+
+    .hero h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: clamp(1.38rem, 4.4vw, 1.85rem);
+      font-weight: 800;
       letter-spacing: 0.2px;
+      line-height: 1.2;
     }
-    header p {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
+
+    .hero-subtitle {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      font-weight: 500;
       opacity: 0.95;
     }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-    .notice {
-      background: #EEF6EC;
-      border-left: 4px solid var(--bhrc-green);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-    }
-    .notice a {
-      color: var(--bhrc-teal-dark);
-      font-weight: 600;
-    }
-    .search-box {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 2px solid var(--bhrc-teal);
-      border-radius: 8px;
-      margin-bottom: 14px;
-      background: #fff;
-    }
-    .toc {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 18px;
-    }
-    .toc h2 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: var(--bhrc-teal-dark);
-    }
-    .toc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+
+    .hero-stats {
+      margin-top: 12px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 8px;
     }
-    .toc-grid a {
-      display: block;
-      background: #EDF4F6;
-      color: var(--bhrc-teal-dark);
-      text-decoration: none;
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 0.88rem;
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 600;
-      text-align: center;
+      backdrop-filter: blur(4px);
     }
-    .category-section {
-      margin-bottom: 18px;
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 14px 0;
     }
-    .category-header {
-      background: var(--bhrc-teal);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 1.05rem;
+
+    /* Notice Banner */
+    .notice {
+      background: var(--bhrc-green-soft);
+      border: 1px solid #C8DEC0;
+      border-left: 5px solid var(--bhrc-green);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.89rem;
+      margin-bottom: 14px;
+      color: #273A20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice strong {
+      color: var(--bhrc-green-dark);
+    }
+
+    .notice a {
+      color: var(--bhrc-teal-deep);
       font-weight: 700;
-      margin: 0 0 8px;
+      word-break: break-word;
+    }
+
+    /* Sticky Search & Toolbar */
+    .search-dock {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(244, 247, 246, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 10px 0 8px;
+      margin: 0 -2px 10px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-dock.scrolled {
+      border-bottom-color: var(--border);
+      box-shadow: 0 4px 12px rgba(29, 70, 82, 0.08);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 19px;
+      height: 19px;
+      color: var(--bhrc-teal);
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      height: 46px;
+      padding: 10px 42px 10px 42px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 2px solid var(--bhrc-teal);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-box::placeholder {
+      color: #6B7C8A;
+    }
+
+    .search-box::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: var(--bhrc-teal-soft);
+      color: var(--bhrc-teal-dark);
+      border-radius: 50%;
+      font-size: 1.15rem;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .clear-btn:hover {
+      background: #D6E7EC;
+    }
+
+    .toc-jump-btn {
+      flex: 0 0 auto;
+      height: 46px;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bhrc-green);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .toc-jump-btn:hover {
+      background: var(--bhrc-green-dark);
+    }
+
+    /* Filter Bar */
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .category-select {
+      flex: 1 1 210px;
+      min-height: 40px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--bhrc-teal-deep);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .bulk-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      min-height: 40px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--bhrc-teal-dark);
+      background: var(--bhrc-teal-soft);
+      border: 1px solid #C5DCE3;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ghost-btn:hover {
+      background: #D7E8ED;
+    }
+
+    .chips-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--bhrc-teal);
+      color: var(--bhrc-teal-dark);
+      background: var(--bhrc-teal-soft);
+    }
+
+    .chip.active {
+      background: var(--bhrc-teal);
+      border-color: var(--bhrc-teal);
+      color: #FFFFFF;
+    }
+
+    .result-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
     }
-    .category-header a {
-      color: #fff;
-      font-size: 0.78rem;
+
+    .result-bar strong {
+      color: var(--bhrc-teal-deep);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      color: var(--bhrc-teal-dark);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
       text-decoration: underline;
-      font-weight: 400;
+      cursor: pointer;
     }
-    details.provider {
-      background: var(--card);
+
+    /* Table of Contents */
+    .toc {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 8px;
-      overflow: hidden;
+      border-top: 4px solid var(--bhrc-green);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: var(--sticky-offset);
     }
+
+    .toc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toc-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--bhrc-green-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toc-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 380px) {
+      .toc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .toc-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .toc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 11px;
+      background: var(--bhrc-green-soft);
+      border: 1px solid #C9DEC0;
+      border-radius: var(--radius-sm);
+      color: #2E4A22;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .toc-link:hover,
+    .toc-link:active {
+      background: #DCEAD4;
+      border-color: var(--bhrc-green);
+      color: #1F3416;
+    }
+
+    .toc-count {
+      flex: 0 0 auto;
+      background: #FFFFFF;
+      color: var(--bhrc-green-dark);
+      border: 1px solid #C3D8B9;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Food/Meals Neighborhood Sub-area links in TOC */
+    .toc-subareas {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toc-subareas-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--bhrc-teal-dark);
+      margin: 0 0 8px;
+    }
+
+    .subarea-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .subarea-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      background: var(--bhrc-teal-soft);
+      border: 1px solid #BDD6DD;
+      border-radius: 999px;
+      color: var(--bhrc-teal-deep);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 36px;
+    }
+
+    .subarea-pill:hover {
+      background: #D2E6EC;
+      border-color: var(--bhrc-teal);
+    }
+
+    .subarea-pill .sub-count {
+      color: var(--bhrc-teal);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    /* Category Sections (Collapsible Accordions) */
+    details.category-section {
+      margin-bottom: 12px;
+      scroll-margin-top: var(--sticky-offset);
+      border-radius: var(--radius-md);
+      background: transparent;
+    }
+
+    details.category-section[open] {
+      margin-bottom: 22px;
+    }
+
+    summary.category-header {
+      list-style: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--bhrc-teal) 0%, var(--bhrc-teal-dark) 100%);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border-left: 5px solid var(--bhrc-green);
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      box-shadow: var(--shadow-sm);
+      transition: filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    summary.category-header::-webkit-details-marker { display: none; }
+
+    summary.category-header:hover {
+      filter: brightness(1.04);
+      box-shadow: var(--shadow-md);
+    }
+
+    details.category-section[open] > summary.category-header {
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      box-shadow: none;
+    }
+
+    .category-header-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      line-height: 1.25;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .category-header-actions {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-toggle-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      transition: background 0.15s ease, transform 0.2s ease;
+    }
+
+    summary.category-header .cat-toggle-icon::before { content: "+"; }
+    details.category-section[open] > summary.category-header .cat-toggle-icon::before { content: "−"; }
+    details.category-section[open] > summary.category-header .cat-toggle-icon {
+      background: var(--bhrc-green);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .category-body {
+      padding: 12px 10px 10px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: "Open Sans", sans-serif;
+    }
+
+    .back-toc-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      min-height: 30px;
+    }
+
+    .back-toc-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Sub-area Headers (Food/Meals) */
+    .subarea-section {
+      margin-bottom: 14px;
+      scroll-margin-top: var(--sticky-offset);
+    }
+
+    .subarea-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      margin: 12px 0 8px;
+      background: var(--bhrc-green-soft);
+      border-left: 4px solid var(--bhrc-green);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .subarea-header h3 {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--bhrc-green-dark);
+    }
+
+    .subarea-header a {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--bhrc-teal-dark);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .subarea-header a:hover {
+      text-decoration: underline;
+    }
+
+    /* Highlight Pulse when jumped to from TOC */
+    @keyframes targetPulse {
+      0% { box-shadow: 0 0 0 0 rgba(97, 139, 74, 0.6); }
+      60% { box-shadow: 0 0 0 10px rgba(97, 139, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(97, 139, 74, 0); }
+    }
+
+    .jump-highlight {
+      animation: targetPulse 1.1s ease-out;
+    }
+
+    /* Provider Cards */
+    details.provider {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 9px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s;
+    }
+
+    details.provider:hover {
+      border-color: var(--border-strong);
+    }
+
+    details.provider[open] {
+      border-color: var(--bhrc-teal);
+      box-shadow: var(--shadow-md);
+    }
+
     details.provider summary {
       list-style: none;
-      padding: 12px 14px;
-      font-weight: 600;
-      font-size: 0.96rem;
+      padding: 13px 14px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--bhrc-teal-dark);
-    }
-    details.provider summary::-webkit-details-marker { display: none; }
-    details.provider summary::after {
-      content: "+";
-      font-size: 1.2rem;
-      color: var(--bhrc-green);
+      gap: 12px;
+      min-height: 50px;
+      color: var(--bhrc-teal-deep);
       font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.35;
+      background: var(--surface);
     }
-    details.provider[open] summary::after {
-      content: "−";
-    }
+
+    details.provider summary::-webkit-details-marker { display: none; }
+
     details.provider[open] summary {
-      border-bottom: 1px solid var(--border);
-      background: #F9FCFB;
+      background: var(--bhrc-teal-soft);
+      border-bottom: 1px solid #C8DDE3;
     }
-    .provider-body {
-      padding: 10px 14px 12px;
-      font-size: 0.92rem;
+
+    .summary-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
     }
-    .provider-body p { margin: 5px 0; }
+
+    .summary-title {
+      word-break: break-word;
+    }
+
+    .summary-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .summary-toggle {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bhrc-green-soft);
+      color: var(--bhrc-green-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    details.provider summary .summary-toggle::before { content: "+"; }
+    details.provider[open] summary .summary-toggle::before { content: "−"; }
+    details.provider[open] summary .summary-toggle {
+      background: var(--bhrc-teal);
+      color: #FFFFFF;
+    }
+
     .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 2px 7px;
-      border-radius: 10px;
-      background: #FFF3CD;
-      color: #7A5C00;
-      font-weight: 600;
-      margin-left: 6px;
-    }
-    .home-fab {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--bhrc-green);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
-      z-index: 1000;
+      line-height: 1.35;
     }
-    .meta { color: var(--muted); font-size: 0.85rem; }
+
+    .badge-verify {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .badge-247 {
+      background: var(--bhrc-teal-soft);
+      border: 1px solid #B7D3DB;
+      color: var(--bhrc-teal-deep);
+    }
+
+    .badge-pets {
+      background: var(--bhrc-green-soft);
+      border: 1px solid #BDD6B2;
+      color: var(--bhrc-green-dark);
+    }
+
+    .badge-area {
+      background: #F1F5F6;
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .provider-body {
+      padding: 13px 14px 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    @media (max-width: 400px) {
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    .info-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .info-val {
+      word-break: break-word;
+    }
+
+    .provider-desc {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--bhrc-sage);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.91rem;
+      color: var(--text-soft);
+    }
+
+    .action-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .action-call {
+      background: var(--bhrc-green);
+      color: #FFFFFF;
+    }
+    .action-call:hover { background: var(--bhrc-green-dark); }
+
+    .action-map {
+      background: var(--bhrc-teal-soft);
+      color: var(--bhrc-teal-deep);
+      border-color: #BCD6DE;
+    }
+    .action-map:hover { background: #D5E8EE; }
+
+    .action-web {
+      background: #FFFFFF;
+      color: var(--bhrc-teal-dark);
+      border-color: var(--bhrc-teal);
+    }
+    .action-web:hover { background: var(--bhrc-teal-soft); }
+
+    .inline-link {
+      color: var(--bhrc-teal-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .section-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .section-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--bhrc-teal-dark);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-footer a:hover {
+      background: var(--bhrc-teal-soft);
+      border-color: var(--bhrc-teal);
+    }
+
+    mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px 18px;
+      text-align: center;
+      margin: 18px 0;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--bhrc-teal-deep);
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .primary-btn {
+      min-height: 42px;
+      padding: 8px 18px;
+      background: var(--bhrc-teal);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .primary-btn:hover { background: var(--bhrc-teal-dark); }
+
+    /* Footer */
+    footer {
+      max-width: var(--max-w);
+      margin: 26px auto 0;
+      padding: 18px 14px 20px;
+      border-top: 2px solid var(--border);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer p { margin: 5px 0; }
+    footer strong { color: var(--bhrc-teal-deep); }
+    footer a { color: var(--bhrc-teal-dark); font-weight: 600; }
+
+    /* Floating Return to Table of Contents Button */
+    .toc-fab {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      background: var(--bhrc-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 17px;
+      border-radius: 999px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow-fab);
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+    }
+
+    .toc-fab.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .toc-fab:hover {
+      background: var(--bhrc-green-dark);
+    }
+
+    /* Print Styles */
+    @media print {
+      body { background: #FFFFFF; padding-bottom: 0; }
+      .search-dock, .filters-panel, .toc-fab, .back-toc-pill, .section-footer, .action-links {
+        display: none !important;
+      }
+      .hero { background: #FFFFFF !important; color: var(--bhrc-teal-deep) !important; border-bottom: 3px solid var(--bhrc-green); }
+      .stat-pill { color: var(--bhrc-teal-deep); border-color: var(--border-strong); }
+      .category-header { background: var(--bhrc-teal-soft) !important; color: var(--bhrc-teal-deep) !important; }
+      .cat-badge { color: var(--bhrc-teal-deep); border: 1px solid var(--border-strong); }
+      .cat-toggle-icon { display: none !important; }
+      details.category-section > .category-body { display: block !important; border: none; background: transparent; padding: 8px 0 0; }
+      details.provider { break-inside: avoid; box-shadow: none; }
+      details.provider .provider-body { display: block !important; }
+    }
   </style>
 </head>
 <body>
-  <a id="top"></a>
-  <header>
+  <a class="skip-link" href="#searchInput">Skip to search</a>
+  <div id="top"></div>
+
+  <div class="brand-bar">
+    <a class="brand-link" href="#top" aria-label="BHRC Mobile Resource Guide home">
+      <img class="brand-logo" src="assets/bhrc-logo.png" alt="BHRC — Behavioral Health Resource Center" />
+    </a>
+  </div>
+
+  <header class="hero">
     <h1>BHRC Mobile Resource Guide</h1>
-    <p>Behavioral Health Resource Center &bull; The Peer Company</p>
+    <p class="hero-subtitle">Behavioral Health Resource Center &bull; The Peer Company</p>
+    <div class="hero-stats" id="heroStats"></div>
   </header>
 
   <main class="container">
     <div class="notice">
-      <strong>Notice:</strong> Resources are subject to change. If you are aware of out-of-date information, please reach out to
+      <strong>Notice:</strong> If you have any questions, suggestions, or concerns with this guide — or notice out-of-date information — please reach out to our Program Coordinators at
       <a href="mailto:bhrc_coordinators@thepeercompany.org">bhrc_coordinators@thepeercompany.org</a>.
+      Thank you for the hard work you do to help our peers!
     </div>
 
-    <input id="searchInput" class="search-box" type="search" placeholder="Search providers, services, or neighborhoods..." aria-label="Search resources" />
+    <div class="search-dock" id="searchDock">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            class="search-box"
+            type="search"
+            placeholder="Search providers, services, phone, or area..."
+            aria-label="Search resources"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <a href="#toc" class="toc-jump-btn" aria-label="Jump to Table of Contents">
+          <span aria-hidden="true">&#9776;</span>
+          <span>TOC</span>
+        </a>
+      </div>
+    </div>
 
-    <nav class="toc" aria-label="Table of Contents">
-      <h2>Jump to Category</h2>
+    <section class="filters-panel" aria-label="Filter resources">
+      <div class="filter-top">
+        <select id="categoryFilter" class="category-select" aria-label="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+        <div class="bulk-actions">
+          <button id="expandAllBtn" class="ghost-btn" type="button">Expand All</button>
+          <button id="collapseAllBtn" class="ghost-btn" type="button">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="chips-label">Quick Filters</div>
+      <div class="chips-row" id="quickChips" role="group" aria-label="Quick filters">
+        <button class="chip active" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="24/7">24/7 Available</button>
+        <button class="chip" type="button" data-filter="walk-in">Walk-In</button>
+        <button class="chip" type="button" data-filter="pets">Pets Welcome</button>
+        <button class="chip" type="button" data-filter="meals">Free Meals / Food</button>
+        <button class="chip" type="button" data-filter="crisis">Crisis Lines</button>
+        <button class="chip" type="button" data-filter="youth">Youth</button>
+        <button class="chip" type="button" data-filter="lgbtq">LGBTQIA+</button>
+        <button class="chip" type="button" data-filter="verify">Check Status</button>
+      </div>
+
+      <div class="result-bar">
+        <span id="resultSummary">Loading resources...</span>
+        <button id="resetAllBtn" class="reset-link" type="button" hidden>Reset search &amp; filters</button>
+      </div>
+    </section>
+
+    <nav class="toc" id="toc" aria-label="Table of Contents">
+      <div class="toc-header">
+        <h2 class="toc-title">
+          <span aria-hidden="true">&#9776;</span>
+          Table of Contents
+        </h2>
+        <span class="toc-hint">Tap any category to jump directly</span>
+      </div>
       <div id="tocGrid" class="toc-grid"></div>
+      <div id="tocSubareas" class="toc-subareas" hidden></div>
     </nav>
 
-    <div id="guideContent"></div>
+    <div id="guideContent" aria-live="polite"></div>
   </main>
 
-  <a href="#top" class="home-fab" aria-label="Return to Home">↑ Home</a>
+  <footer>
+    <p><strong>BHRC Mobile Resource Guide</strong> &bull; Behavioral Health Resource Center &bull; The Peer Company</p>
+    <p>Updates &amp; corrections: <a href="mailto:bhrc_coordinators@thepeercompany.org">bhrc_coordinators@thepeercompany.org</a></p>
+    <p id="lastUpdatedText"></p>
+    <p><a href="#toc">&uarr; Return to Table of Contents</a></p>
+  </footer>
+
+  <a href="#toc" id="tocFab" class="toc-fab" aria-label="Return to Table of Contents">
+    <span aria-hidden="true">&uarr;</span>
+    <span>Table of Contents</span>
+  </a>
 
   <script>
     /*PROVIDERS_DATA_START*/
-    const PROVIDERS_DATA = [{"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Francis Center (Mon-Thu)", "Hours": "Mon-Thu 10:00 AM - 2:00 PM (Clothing 10AM-1:30PM); Fri-Sun Closed", "Phone": "(503) 775-6784", "Address": "6535 SE 82nd Ave, Portland, OR 97266", "Website": "https://www.franciscenterpdx.org/services-4", "Email": "", "Description": "Clothing for men, women, and children, toiletries, blankets, household items (limit 1x/month). Food pantry boxes Mon-Thu 10AM-2PM (1x/month, or 1x/week if houseless). Bring your own bags.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Hygiene 4 All (Tue, Thu, Sun)", "Hours": "Tue & Thu 3:00 PM - 9:00 PM; Sun 3:00 PM - 7:00 PM; Closed Mon, Wed, Fri, Sat", "Phone": "", "Address": "824 SE MLK Jr Blvd, Portland, OR (under Morrison Bridge)", "Website": "", "Email": "", "Description": "Last shower 45 min before close. Sanitized port-a-potties, shower trailer, household trash disposal, 1st aid packages, free clothing and bedding exchange.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Night Strike (Thursday)", "Hours": "Thu 7:30 PM - 9:00 PM", "Phone": "", "Address": "Under the Burnside Bridge, Portland, OR", "Website": "", "Email": "", "Description": "Hot meals, haircuts, feet washed, and old clothing and sleeping bags replaced.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Night Watch (Thu-Sat)", "Hours": "Thu-Sat 6:30 PM - 10:00 PM", "Phone": "(503) 220-0438", "Address": "1432 SW 13th Ave, Portland, OR", "Website": "", "Email": "", "Description": "Restrooms, hygiene items, clothing, snacks or hot meals, coffee.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "VaS Community (Mon-Sun)", "Hours": "Mon-Sun 9:00 AM - 8:00 PM", "Phone": "(971) 288-8026", "Address": "5627 SE Woodstock Blvd, Portland, OR", "Website": "", "Email": "", "Description": "Clothing, sleeping bags/tents/blankets, Narcan, sliding scale, coffee. Community center for artists. After hours recovery Tuesdays (Sounds of Recovery 9-10pm).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Mainspring PDX (Tue, Thu)", "Hours": "Tue & Thu 9:00 AM - 1:00 PM", "Phone": "(503) 233-5533", "Address": "3500 NE 82nd Ave, Portland, OR 97220", "Website": "http://www.mainspringpdx.org/clothing", "Email": "", "Description": "Clothing closet and mobile food pantry. 1 visit to clothing closet per person per month.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Woodstock Laundry", "Hours": "1st & 3rd Wednesday 10:00 AM - 12:00 PM", "Phone": "(503) 444-0383", "Address": "4740 SE Woodstock, Portland, OR 97206", "Website": "", "Email": "", "Description": "2 free loads of laundry offered twice each month.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Transition Projects Resource Center (Mon, Fri)", "Hours": "Laundry: Mon-Fri 8:30AM-7PM, Sat-Sun 8:30AM-3PM; Clothing Closet: Mon & Fri 10-11AM, Wed 1-2PM", "Phone": "(503) 280-4700", "Address": "650 NW Irving St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Laundry and clothing closet services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Asian Health & Service Center: Behavioral Health Program", "Hours": "", "Phone": "(503) 872-8822", "Address": "Portland, OR", "Website": "https://ahscpdx.org/behavioral-health/", "Email": "", "Description": "Helps Asian immigrants adjust to a new culture, access health services, and maintain social determinants of health. Language lines: English (503) 772-5893, Mandarin (503) 772-5894, Cantonese (503) 772-5895, Korean (503) 772-5896, Vietnamese (503) 772-589", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "El Jardin (Latino Peer Support/Case Management)", "Hours": "Mon-Fri 11:00 AM - 7:00 PM", "Phone": "Multco: (503) 719-7609; WashCo: (503) 530-8046", "Address": "10209 SE Division St, Bldg B Ste 100 / 351 SE Oak St, Hillsboro, OR 97123", "Website": "", "Email": "", "Description": "Low barrier culturally and linguistically specific SUD recovery and support services to the Latino community. Drop-in centers, peer support, harm reduction outreach, case management.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "The Miracles Club (African American Peer Support/Recovery)", "Hours": "Mon-Sun 8:00 AM - 10:00 PM", "Phone": "(503) 249-8559", "Address": "4200 NE MLK Jr Blvd, Portland, OR 97211", "Website": "https://www.miraclesclub.org/apply", "Email": "", "Description": "Black, peer-led recovery center providing safe spaces for marginalized, historically oppressed racial and ethnic groups. Harm reduction and recovery support.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "NARA NW (Native American)", "Hours": "", "Phone": "(503) 244-1044", "Address": "211 SE Caruthers St, Portland, OR", "Website": "", "Email": "", "Description": "Education, social services, physical health, dental health, mental health, and SUD services for American Indians and Alaska Natives.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Painted Horse Recovery (Native American)", "Hours": "", "Phone": "(971) 205-5144", "Address": "10209 SE Division St Bldg D, Portland, OR", "Website": "https://form.jotform.com/230747095245156", "Email": "", "Description": "Culturally specific well-briety services serving Native American communities.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Quest Center for Integrative Health (African American Recovery)", "Hours": "", "Phone": "(503) 238-5203", "Address": "3231 SE 50th Ave, Portland, OR 97206", "Website": "", "Email": "", "Description": "The Resilience Initiative (TRI) - Outpatient Substance Treatment at The Miracles Club. SUD treatment and non-opioid pain management. E-fax: (844) 836-7077.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Self Enhancement, Inc. (SEI)", "Hours": "Mon-Fri 8:30 AM - 5:00 PM (Community+Family Fri until 12PM)", "Phone": "(503) 249-1721 / Energy: (503) 713-5590", "Address": "3920 N Kerby Ave, Portland, OR 97227 / 310 NE Failing St, Portland, OR 97212", "Website": "", "Email": "", "Description": "Culturally responsive resources for Black youth and families. Anti-DV screening: (503) 972-3698 (Mon-Thu 10AM-4PM). Energy assistance (PGE, Pacific Power, NW Natural, water discounts).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Sunstone Way (Culturally Specific Shelters/Tiny Homes)", "Hours": "", "Phone": "(971) 428-5498", "Address": "Multiple Portland locations (Weidler, Naito, Multnomah Blvd, NE 181st)", "Website": "https://www.sunstoneway.org", "Email": "info@sunstoneway.org", "Description": "5 diverse shelter programs, 300 beds/nights. Weidler BIPOC Village (38 units), Naito Queer Affinity Village, Multnomah Safe Rest Village (100 units), Rockwood Bridge Shelter (44 rooms).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Bipoc Village (African American Tiny Homes)", "Hours": "", "Phone": "(971) 380-7594 / (503) 388-5830", "Address": "84 NE Weidler St, Portland, OR 97232", "Website": "https://www.sunstoneway.org/bipocvillage", "Email": "", "Description": "38 tiny homes for men and women of color.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Flip The Script", "Hours": "", "Phone": "(503) 412-9295", "Address": "305 SW 4th Ave, Portland, OR 97204", "Website": "https://centralcityconcern.org/blog/flip-the-script-impact-the-future/", "Email": "billy.anfield@ccconcern.org", "Description": "Re-entry program for African Americans involved with the criminal justice system. Jobs, housing, recovery, healthcare. Contact: Billy Anfield.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "The Delta Park Shelter", "Hours": "24/7 Mon-Sun (call by 9AM for daily openings)", "Phone": "(971) 453-3078", "Address": "1125 N Schmeer Rd, Portland, OR 97217", "Website": "https://multco.us/news/news-release-sunstone-way-and-multnomah-county-open-delta-park-motel-shelter-north-portland", "Email": "", "Description": "Long-term shelter with wraparound services, navigation specialists, behavioral health. Select pet rooms and couple beds.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Epiphany Counseling (BIPOC Therapy)", "Hours": "Mon-Fri 10:00 AM - 7:00 PM", "Phone": "(971) 601-3007", "Address": "1820 SW Vermont St, Suite J, Portland, OR 97219", "Website": "https://epiphanypdx.com/about", "Email": "", "Description": "John Anderson, LCSW. African-American and other racial/ethnic backgrounds, dual diagnosis, addiction, racial identity, veterans, trauma/PTSD.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "IRCO African House", "Hours": "Mon-Fri 8:30 AM - 5:00 PM", "Phone": "(503) 802-0082", "Address": "709 NE 102nd Ave, Portland, OR 97220", "Website": "https://irco.org/", "Email": "", "Description": "Job training, case management, legal services, housing, hunger relief, and senior services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "El Programa Hispano", "Hours": "Mon-Thu 8:30 AM - 4:45 PM", "Phone": "(503) 669-8350", "Address": "333 SE 223rd Ave #100, Gresham, OR 97030", "Website": "https://elprograma.org/", "Email": "communications@elprograma.org", "Description": "Education, DV/SA survivor support, community wellness, economic sustainability support for Latine community.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Puentes (Latinx Mental Health & Addiction)", "Hours": "Mon-Fri 9:00 AM - 5:00 PM", "Phone": "(503) 546-9975", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "Referral required (self or provider). Mental health & SUD counseling, outpatient addiction treatment, case management for Latinx/Hispanic community.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Lines for Life (Culturally Specific)", "Hours": "24/7 Help Lines", "Phone": "(503) 244-5211", "Address": "5100 S Macadam Ave, Suite 400, Portland, OR 97239", "Website": "https://www.linesforlife.org/get-help-now/culturally-specific-resources/", "Email": "info@linesforlife.org", "Description": "Culturally specific crisis and emotional support helplines, education, prevention.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Solutions Group NW (Latinx Addiction Recovery)", "Hours": "", "Phone": "(503) 626-1800", "Address": "3800 SW Cedar Hills Blvd #170, Beaverton, OR 97005", "Website": "https://www.solutionsgroupnw.com", "Email": "", "Description": "OP addiction treatment, SUD, DUII program, culturally-specific Latinx services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Imani Center (African American MH & Addiction)", "Hours": "Mon-Fri 8:30 AM - 4:30 PM", "Phone": "(503) 226-4060", "Address": "2040 SE Powell Blvd, Portland, OR 97202", "Website": "https://centralcityconcern.org/recovery-location/imani-center/", "Email": "imanicenter@ccconcern.org", "Description": "Individual/group counseling, peer support, limited case management for Black/African American community. Must be Multnomah County resident.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Urban League of Portland", "Hours": "Mon-Fri 8:30 AM - 5:00 PM", "Phone": "(503) 280-2600", "Address": "10 N Russell St, Portland, OR 97227", "Website": "https://ulpdx.org/", "Email": "", "Description": "Workforce development, housing assistance, community health, senior services, youth/education, advocacy.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Rose Haven Women's Day Shelter", "Hours": "Mon & Fri 9AM-Noon; Tue-Thu 9AM-Noon & 1-4PM (Wed PM family)", "Phone": "(503) 248-6364", "Address": "1740 NW Glisan St, Portland, OR", "Website": "https://rosehaven.org/services/", "Email": "", "Description": "Resource navigation, counseling, meals, clinic, showers, clothing, mailboxes, bus tickets, laundry, computer lab, baby/kids supplies.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Good Circumstance", "Hours": "Mon-Fri 8:00 AM - 4:00 PM", "Phone": "", "Address": "24 NW 2nd Ave, Portland, OR 97209", "Website": "", "Email": "", "Description": "Space for women: reading materials, peer listening & co-regulation, free internet/computers, pool table, piano, art supplies.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Join Day Center", "Hours": "Mon/Wed/Fri/Sat/Sun 9AM-5PM; Tue/Thu 10AM-4PM", "Phone": "(503) 232-2031", "Address": "1435 NE 81st Ave, Suite 100, Portland, OR 97213", "Website": "https://joinpdx.org/", "Email": "", "Description": "Showers, restrooms, mailing address, internet, clothing, hygiene kits, bus tickets, employment assistance, family & pet food.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Transition Projects Resource Center", "Hours": "Mon-Fri 8:30AM-7PM; Sat-Sun 8:30AM-3PM", "Phone": "(503) 280-4700", "Address": "650 NW Irving St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Restrooms, showers, laundry, weekly lockers, haircuts, shelter referrals, mail services Mon-Sat.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "13 Salmon Shower Project (First Unitarian)", "Hours": "Wed & Thu 12:00 PM - 4:00 PM", "Phone": "", "Address": "SW 13th Ave & Salmon St, Portland, OR", "Website": "https://www.firstunitarianportland.org/13-salmon-shower-project/", "Email": "", "Description": "Showers, clothing, coffee/snacks, respite, hygiene supplies. First come first served, ADA accessible.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "City Day Storage Facility", "Hours": "Mon-Sun 7:00 AM - 8:00 PM (except holidays)", "Phone": "", "Address": "435 NW Glisan St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Free day storage, holds for 30 days. Must show ID or have photo taken.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "PDX Saints Love", "Hours": "Mon/Tue/Thu 9AM-2PM; Fri 1-4PM (to-go meals only)", "Phone": "", "Address": "247 SE 82nd Ave, Portland, OR 97215", "Website": "", "Email": "", "Description": "Warm meals, clothing, hygiene/seasonal gear, harm reduction, showers/laundry, peer support, case management, referrals, device charging.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Pathfinders Network (Resilience & Recovery Project)", "Hours": "Mon-Fri 9:00 AM - 5:00 PM", "Phone": "(503) 616-8462", "Address": "7901 NE Glisan St, Portland, OR", "Website": "https://www.thepathfindernetwork.org/programs/community-corrections-programs/", "Email": "mltpeers@thepathfindernetwork.org", "Description": "Wraparound peer support, drop-in computers/food, transition/reentry support, recovery groups.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Comfort Zone", "Hours": "Mon-Fri 11:00 AM - 4:00 PM", "Phone": "(503) 597-3992", "Address": "10130 SW Nimbus Ave, Suite D2, Tigard, OR 97223", "Website": "https://www.comfortzonenn.org/what-is-comfort-zone", "Email": "", "Description": "Peer-run drop-in center. Affinity groups, monthly outings, harm reduction supplies, clothing closet, free frozen meals & coffee.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Urban Alchemy - Oasis", "Hours": "Mon-Sun 6:00 AM - 10:00 PM", "Phone": "(971) 269-0024", "Address": "621 NW Hoyt St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Laundry, showers, coffee, hot water, meals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Ecumenical Ministries of Oregon HIV Day Center", "Hours": "Mon-Fri 9:00 AM - 4:00 PM", "Phone": "(503) 460-3822", "Address": "2941 NE Ainsworth St, Portland, OR", "Website": "", "Email": "", "Description": "HIV-positive <300% FPL with medical need/case manager referral. Hot meals, counseling, phone/mail, WiFi, laundry, showers, clothing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Bridgeway", "Hours": "24/7 screening & admissions", "Phone": "(503) 399-5597", "Address": "Salem / Oregon", "Website": "https://bridgewayrecovery.com/residential-treatment-services/medical-detox/", "Email": "", "Description": "Medically monitored detox (alcohol, fentanyl, heroin, opiates, meth). Avg stay 7 days. Does NOT accept benzo detox or Trillium.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Buckley", "Hours": "24/7 pre-screening", "Phone": "(541) 762-4300 / Prescreen: (541) 762-4575", "Address": "640 W 7th Ave, Eugene, OR 97402", "Website": "", "Email": "", "Description": "Accepts stimulant, opiate, alcohol (no benzo). MAT referral to local clinic. 4-10 days.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Cedarhills", "Hours": "24/7 assessment", "Phone": "(503) 974-3600", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "Inpatient treatment for substance abuse, mental health, and crisis stabilization.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Fora Health (Buprenorphine + Naltrexone)", "Hours": "Arrive by 7:30 AM Mon-Sun (OHP only weekends)", "Phone": "(503) 535-1151", "Address": "10230 SE Cherry Blossom Dr, Portland, OR 97216", "Website": "", "Email": "", "Description": "Withdrawal management. Privately insured/out-of-area call Mon-Fri 7:30AM-4:30PM first.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Hooper Detox Stabilization Center", "Hours": "Admission: Mon-Fri 6:45 AM - 7:45 AM", "Phone": "(503) 238-2067", "Address": "1535 N Williams Ave, Portland, OR 97227", "Website": "", "Email": "", "Description": "24-hr nursing, Suboxone, methadone care, infectious disease screening, acupuncture, meals, recovery meetings.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Lifeline Connections (No Longer Accepts OHP)", "Hours": "24/7 bed check", "Phone": "(360) 397-8246 ext. 40000 / Admit: ext. 30500", "Address": "1601 E 4th Plain Blvd Bldg 17 Ste A212, Vancouver, WA 98661", "Website": "", "Email": "", "Description": "3-5 day stay, 16 beds. Cannot take pregnant women or benzo taper.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Powerhouse (Subutex + Benzo + Naltrexone)", "Hours": "Call at 8:30 AM", "Phone": "(541) 614-4437", "Address": "3955 OR-18, Otis, OR 97368", "Website": "https://rehabs.org/power-house-detox/", "Email": "", "Description": "Can provide a ride. Only OHP and Health Share accepted. Does not provide methadone.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Recovery Works NW", "Hours": "Call to start intake", "Phone": "(971) 353-6918 / (503) 906-9995", "Address": "Portland, OR", "Website": "https://www.recoveryworksnw.com/services", "Email": "detox@recoveryworksnw.com", "Description": "Buprenorphine + Naltrexone (incl. long acting injectable). Self-refer allowed. Inpatient detox, OP, DUI, CADC, peer support.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Rose City Detox", "Hours": "Appointment based only", "Phone": "(503) 919-3199", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "Buprenorphine available. Phone screen + background check required. OHP, private insurance, self-pay. Phones held first 72 hrs.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "The Recovery Village", "Hours": "24/7 intake & screening", "Phone": "(855) 387-3291", "Address": "5114 NE 94th Ave, Vancouver, WA 98662 (Detox) / Ridgefield, WA (Res.)", "Website": "https://www.therecoveryvillage.com/locations/ridgefield/", "Email": "", "Description": "Accepts benzos, opiates, alcohol, stimulants (res). Transportation help. OHP case by case. 5-10 day detox, 30-45 day residential.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Unity Center for Behavioral Health", "Hours": "24/7 walk-in / call first", "Phone": "(503) 944-8000", "Address": "1225 NE 2nd Ave, Portland, OR 97232", "Website": "", "Email": "", "Description": "Buprenorphine + Methadone + Naltrexone. 8-9 beds (recliners). Emergency medical detox & MH crisis stabilization.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Call To Safety", "Hours": "24/7 Crisis Line", "Phone": "(888) 235-5333", "Address": "Portland Metro", "Website": "https://calltosafety.org/services/shelter-space/", "Email": "", "Description": "Coordinates available DV shelter space across Portland Metro. All genders, youth advocate on staff.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Raphael House", "Hours": "24/7 Hotline", "Phone": "(503) 222-6222 / DVRM: (503) 504-8895", "Address": "Portland, OR", "Website": "", "Email": "ryoung@raphaelhouse.com", "Description": "Domestic Violence Recovery Mentor team (Rachel Young). Safety planning, recovery support, housing/food, legal/DHS guidance.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Volunteers of America Oregon Home Free", "Hours": "Mon-Fri 9:00 AM - 5:00 PM", "Phone": "(503) 771-5503 / (888) 771-5503 / RO Hotline: (503) 802-0506", "Address": "3910 SE Stark St, Portland, OR", "Website": "", "Email": "emergencyservices@voaor.org", "Description": "DV advocacy and restraining order hotline.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "YWCA Domestic Violence", "Hours": "", "Phone": "(971) 601-0349", "Address": "Portland, OR", "Website": "", "Email": "GetServices@ywcapdx.org", "Description": "Restraining orders, ACP, Crime Victims Comp, shelter assessment, VAWA advocacy.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Bradley Angle House", "Hours": "24/7 Crisis Line", "Phone": "(503) 281-2442", "Address": "Portland, OR", "Website": "https://bradleyangle.org/", "Email": "", "Description": "DV shelter for women & children. Culturally specific services for women of color and LGBTQ+ community.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Sexual Assault Resource Center (SARC)", "Hours": "24/7 Crisis Line", "Phone": "(503) 640-5311 / Spanish: (503) 232-4448", "Address": "Portland Metro", "Website": "https://sarcoregon.org/", "Email": "", "Description": "Teen/adult survivors of sexual assault/abuse. Proyecto Unica Spanish crisis line and support.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Clackamas Women's Services", "Hours": "24/7 Hotline", "Phone": "(888) 654-2288", "Address": "Clackamas County, OR", "Website": "https://www.cwsor.org/", "Email": "", "Description": "Shelter and transitional support for women leaving abusive relationships.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "National Domestic Violence Hotline", "Hours": "24/7", "Phone": "(800) 799-SAFE", "Address": "National", "Website": "https://www.thehotline.org/", "Email": "", "Description": "24/7 national support and connection to local services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "RAINN", "Hours": "24/7", "Phone": "(800) 656-HOPE", "Address": "National", "Website": "https://www.rainn.org/resources", "Email": "", "Description": "Rape, Abuse, Incest National Network 24/7 hotline.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "The Gateway Center", "Hours": "Mon-Fri 9:00 AM - 4:00 PM", "Phone": "(503) 988-6400", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "DV & sexual violence survivor services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "West Women & Children's Shelter", "Hours": "24/7 Hotline", "Phone": "(503) 731-3900", "Address": "Confidential location", "Website": "", "Email": "west.womens@gmail.com", "Description": "Emergency shelter, crisis intervention, safety planning, food/clothing, emergency cell phones & transport.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Central City Concern Employment Access Center", "Hours": "Mon-Fri 8:00 AM - 5:00 PM", "Phone": "(503) 226-7387", "Address": "2 NW 2nd Ave, Portland, OR 97209", "Website": "", "Email": "", "Description": "Referral form required. Requires I-9 tax documents, ID, and phone prior to enrollment.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Constructing Hope (Pre-Apprenticeship)", "Hours": "Quarterly cohorts (Jan, Apr, Jul, Sep)", "Phone": "", "Address": "Portland, OR", "Website": "https://www.constructinghope.org/application/", "Email": "", "Description": "Free 10-week construction & life skills pre-apprenticeship. 18+, HS/GED, drug screen, OSHA 10, CPR, flagging, gear included.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Goodwill Job Connection", "Hours": "", "Phone": "", "Address": "Portland Metro", "Website": "https://meetgoodwill.org/job-connection-home/", "Email": "", "Description": "1:1 job assistance, resume/cover letter, job fairs, $40 clothing voucher, free computer & ESL classes.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Ground Score Association", "Hours": "Mon-Fri 8:00 AM - 9:30 AM (Shift drawing Tue/Thu 8:45 AM)", "Phone": "", "Address": "624 NW Couch St, Portland, OR 97209", "Website": "https://www.groundscoreassociation.org/", "Email": "hello@groundscoreassociation.org", "Description": "Low-barrier employment via random drawing. Daytime storage, coffee, snacks, power, phone, restrooms.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Prosper Portland", "Hours": "", "Phone": "(503) 823-3200", "Address": "220 NW 2nd Ave, Suite 200, Portland, OR 97209", "Website": "https://prosperportland.us/our-work/community-workforce-navigator-program/", "Email": "Fleck-RoseteA@ProsperPortland.us", "Description": "Community Workforce Navigator: resume help, interview practice, job leads, non-workforce resource navigation.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "SE Works", "Hours": "Mon-Fri 8:00 AM - 4:00 PM", "Phone": "(503) 772-2300", "Address": "8044 SE Harold St, Portland, OR", "Website": "https://seworks.org/job-seekers/career-advising/", "Email": "skillsteam@seworks.org", "Description": "Walk-in assessment. Peer support, ID/work clothes/phone support, 1:1 advising, GED, Dress for Success.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "WorkSource Oregon", "Hours": "Mon 8:30-12; Tue/Thu 9:30-12 & 1:30-4:30", "Phone": "(503) 226-7387", "Address": "Portland Metro", "Website": "https://worksourceportlandmetro.org/get-started/", "Email": "", "Description": "Free one-stop career center, job counselors, training experts.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Clay St Table Pantry", "Hours": "4th Thu of month 11:00 AM - 12:00 PM", "Phone": "", "Address": "1314 SW Park Ave, Portland, OR 97201", "Website": "", "Email": "", "Description": "Open to everyone. Also hot meals Thu-Sat evening via Operation Nightwatch.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "First Baptist EFB", "Hours": "Mon & Thu 2:00 PM - 4:00 PM", "Phone": "", "Address": "909 SW 11th Ave, Portland, OR 97205", "Website": "", "Email": "", "Description": "Free hot meals, clothing, toiletries, groceries as supplies allow.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Free Food Market at PSU South Park Blocks", "Hours": "2nd Mon of month 9:30 AM - 11:00 AM", "Phone": "", "Address": "1914 SW Park Ave, Portland, OR (behind Shattuck Hall)", "Website": "", "Email": "", "Description": "Bring bags. Open to general public, PSU students & staff.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Lift Urban Portland", "Hours": "Thu & Fri 3:00 PM - 6:00 PM (lottery 2:00-2:25 PM)", "Phone": "", "Address": "1838 SW Jefferson St, Portland, OR 97201", "Website": "", "Email": "", "Description": "Tue 3-6PM for mobility challenges by appt (waitlist online).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Neighborhood House", "Hours": "Mon & Wed 10AM-4PM (closed 12-1); Thu 2-6PM", "Phone": "", "Address": "3445 SW Moss St, Portland, OR 97219", "Website": "https://nhpdx.org/food-security", "Email": "", "Description": "Food pantry with delivery options available.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NW Portland/Downtown", "Provider_Name": "Blanchet House", "Hours": "Bfast 6:30-7:25AM; Lunch 11:30AM-12:25PM; Dinner 5-5:55PM", "Phone": "", "Address": "310 NW Glisan St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Free cafe-style meals (breakfast, lunch, dinner).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NW Portland/Downtown", "Provider_Name": "Portland Rescue Mission", "Hours": "Daily: Bfast 7:00 AM; Dinner 6:00 PM", "Phone": "", "Address": "111 W Burnside St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Free meals 7 days/week. Also mail, showers, clothing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NW Portland/Downtown", "Provider_Name": "William Temple House", "Hours": "Tue-Thu 11:00 AM - 2:00 PM (arrive by 1:30 PM)", "Phone": "", "Address": "2023 NW Hoyt St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Shopping-style pantry up to 2x/month. Bring ID if possible.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "North Portland", "Provider_Name": "Hand Up - The People's Pantry", "Hours": "Mon & Tue 12-4PM; 4th Sat 10AM-1PM", "Phone": "", "Address": "4115 N Mississippi Ave Ste 5, Portland, OR 97217 (Q Center)", "Website": "", "Email": "", "Description": "Can visit once per week.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "North Portland", "Provider_Name": "St John's Food Share", "Hours": "Mon & Fri 10AM-4PM; Wed 10AM-12PM", "Phone": "", "Address": "8100 N Lombard St, Portland, OR 97203", "Website": "", "Email": "", "Description": "No service area restrictions. Shopping-style pantry.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NE Portland", "Provider_Name": "Northeast Emergency Food Program", "Hours": "Thu & Sat 9:30AM-12PM; Tue 4-6:30PM (Spanish primary)", "Phone": "", "Address": "4800 NE 72nd Ave, Portland, OR 97218", "Website": "", "Email": "", "Description": "Lottery style, self-service shopping experience.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SE Portland", "Provider_Name": "Francis Center Food Pantry", "Hours": "Mon-Thu 10:00 AM - 2:00 PM", "Phone": "", "Address": "6535 SE 82nd Ave, Portland, OR 97266", "Website": "", "Email": "", "Description": "1x/month unless houseless (1x/week). Bring own bags.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SE Portland", "Provider_Name": "Rahab's Sisters", "Hours": "Wed 2-4PM (lunch); Fri 5-8PM (dinner)", "Phone": "", "Address": "232 SE 80th Ave, Portland, OR 97215", "Website": "", "Email": "", "Description": "Open to all women, trans, and nonbinary people.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "Gresham / East Portland / Fairview", "Provider_Name": "Black Community Food Center / Pantry", "Hours": "Wed & Fri 2-4:30PM; Thu 3-6PM", "Phone": "", "Address": "4450 NE 131st St, Portland, OR 97230", "Website": "", "Email": "", "Description": "Community food pantry.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "All Areas", "Provider_Name": "Lasagna Love", "Hours": "Request online anytime", "Phone": "", "Address": "Delivery across Portland Metro", "Website": "https://lasagnalove.org/request-a-meal/", "Email": "", "Description": "Volunteer lasagna chefs matched to individuals/families in need.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "All Areas", "Provider_Name": "Snowcap", "Hours": "Mon-Fri 10AM-2PM; Mon & Wed 6-8PM", "Phone": "", "Address": "17805 SE Stark St, Portland, OR 97233", "Website": "", "Email": "", "Description": "Major East County food pantry and clothing center.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "All Areas", "Provider_Name": "Pongo Fund", "Hours": "4th Sunday of month (appt required 7 days prior)", "Phone": "(503) 939-7555", "Address": "3632 SE 20th Ave, Portland, OR 97202", "Website": "", "Email": "", "Description": "Pet food bank. First visit requires appointment.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "Healing Tides Counseling", "Hours": "", "Phone": "(971) 910-8918", "Address": "422 SE 79th Ave #202, Portland, OR 97215", "Website": "https://healingtidescounseling.com/", "Email": "", "Description": "Trauma-informed therapy, SUD, LGBTQIA2S+, gender-affirming care.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "Naito Village (LGBTQIA+ Tiny Homes)", "Hours": "Referral only (via 311)", "Phone": "(971) 380-7592", "Address": "2185 SW Naito Pkwy, Portland, OR", "Website": "https://www.portland.gov/shelter-services/city-alternative-shelters/sw-naito-village-2185-sw-naito-pkwy", "Email": "", "Description": "Low barrier tiny homes for LGBTQIA2S+ individuals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "Trevor Project (Crisis Hotline)", "Hours": "24/7", "Phone": "(866) 488-7386", "Address": "National", "Website": "https://www.thetrevorproject.org/", "Email": "", "Description": "24-hour crisis intervention & suicide prevention for LGBTQ+ youth.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "EQUI Institute (Marie Equi Center)", "Hours": "Mon-Thu 10AM-4PM; Fri 10AM-2PM", "Phone": "", "Address": "Portland, OR", "Website": "https://www.marieequi.center/service-center", "Email": "", "Description": "Peer support, harm reduction/Narcan, systems navigation, housing retention, computer access, mail for unhoused LGBTQAI2S+.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "SMYRC (Ages 13-23)", "Hours": "Downtown: Mon-Fri 9-10AM, 1-3PM, 3:30-6PM; Sat 1-3PM, 4-6:30PM", "Phone": "", "Address": "820 SW Oak St / 470 SE 165th Ave, Portland, OR", "Website": "", "Email": "", "Description": "Safe space for queer/trans youth 13-23. Gender-affirming gear, clothing, pantry, hygiene, counseling.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "True Colors Recovery", "Hours": "Sun-Fri 2:00 PM - 10:00 PM; Closed Sat", "Phone": "(971) 252-1943", "Address": "3807 NE MLK Jr Blvd, Portland, OR 97212", "Website": "https://www.truecolorsrecovery.org/services", "Email": "", "Description": "LGBTQIA2S+ recovery community center. Mutual-aid, STD/Hep C testing, navigation fairs.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Harm Reduction", "Sub_Area": "", "Provider_Name": "Multnomah County Syringe Service Schedule", "Hours": "Varies by site", "Phone": "", "Address": "Multnomah County", "Website": "https://multco.us/file/syringe_services_schedule/download", "Email": "", "Description": "Official English & Spanish syringe service schedules.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Harm Reduction", "Sub_Area": "", "Provider_Name": "Comfort Zone", "Hours": "Mon-Fri 11:00 AM - 4:00 PM", "Phone": "(503) 597-3992", "Address": "10130 SW Nimbus Ave Ste D2, Tigard, OR 97223", "Website": "https://www.comfortzonenn.org/what-is-comfort-zone", "Email": "", "Description": "Peer-run drop-in center with harm reduction supplies, safer sex products, clothing, frozen meals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Cascadia Urgent Walk-up Clinic", "Hours": "Mon-Fri 7AM-9PM; Sat-Sun 9AM-9PM", "Phone": "(503) 674-7777", "Address": "4212 SE Division St, Portland, OR 97206", "Website": "https://cascadiahealth.org/services/crisis-intervention/", "Email": "", "Description": "Wrap-around crisis services, counseling, emergency meds, refills, OHP sign-up help.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "DoGood VIMO Medical Respite", "Hours": "Doctor/ER referral required", "Phone": "(971) 500-9163", "Address": "1707 NE 82nd Ave, Portland, OR 97220", "Website": "", "Email": "VIMO@dogoodmultnomah.org", "Description": "Voluntary isolation / respite shelter for acute health incidents.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Portland Street Medicine (Foot Care & Outreach)", "Hours": "2nd Thu at Blanchet House / Street rounds", "Phone": "(503) 501-1231 / (971) 380-7975", "Address": "Street-based / 310 NW Glisan St", "Website": "https://www.portlandstreetmedicine.org/", "Email": "", "Description": "Medical care & foot care for houseless folks. Free shoes included.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Old Town Clinic", "Hours": "M/T/Th/F 8AM-5PM; Wed 9AM-5PM", "Phone": "(503) 228-4533", "Address": "727 W Burnside St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Primary care and wrap-around health services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Outside In (Medical Clinic)", "Hours": "M/Th/F 8:30AM-5PM; T/W 8:30AM-7:30PM", "Phone": "(503) 535-3860", "Address": "1132 SW 13th Ave / 16144 E Burnside St, Portland, OR", "Website": "https://outsidein.org/", "Email": "", "Description": "Primary care, acute/chronic disease, HIV/STI testing, behavioral health, dental screening, mobile clinic.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Oregon Lions Club (Eye/Hearing Care)", "Hours": "", "Phone": "", "Address": "Statewide", "Website": "https://olshf.org/get-help", "Email": "", "Description": "Eye and hearing exams and care via online referral.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Recuperative Care Program (CCC Evergreen Crossing)", "Hours": "Mon-Fri 8:00 AM - 5:00 PM", "Phone": "(503) 517-0321", "Address": "8225 NE Wasco St, Portland, OR 97220", "Website": "", "Email": "", "Description": "2-6 week medical recovery program for unhoused individuals. Hospital/clinic referral required.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Coordinated Access Lines (Tri-County + Clark)", "Hours": "Varies by county", "Phone": "Multco: (844) 765-9384; WashCo: (503) 640-3263; Clackamas: (503) 655-8575; Clark: (360) 695-9677", "Address": "Portland Metro", "Website": "", "Email": "", "Description": "Central entry for housing assessment/waitlists. Youth <25: (503) 432-3986; DV: (503) 235-5333; Vets: (855) 425-5544; Families: 211.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "CCC Housing", "Hours": "Mon-Fri 8:00 AM - 4:30 PM", "Phone": "(503) 525-8483", "Address": "523 NW Everett St, Portland, OR 97209", "Website": "https://centralcityconcern.org/services/housing/housing-waitlists/", "Email": "", "Description": "3-12 month process. Recovery housing, low-barrier, Section 8, HIV-specialized affordable housing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Bridges to Change (Transitional Housing)", "Hours": "", "Phone": "(503) 465-2749", "Address": "7916 SE Foster Rd Ste 201, Portland, OR 97206", "Website": "https://bridgestochange.com/", "Email": "", "Description": "Transitional housing for corrections, stabilization, and treatment. Mentor services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Iron Tribe Network", "Hours": "", "Phone": "(503) 344-6710", "Address": "17763 SE 82nd Dr Suite A, Gladstone, OR 97027", "Website": "https://www.irontribenetwork.org/services/housing/clean-and-sober-recovery-housing/", "Email": "", "Description": "21 self-pay clean & sober houses for individuals/families across Portland Metro & Willamette Valley.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Oxford House", "Hours": "Apply online", "Phone": "", "Address": "Multiple Oregon locations", "Website": "https://www.oxfordvacancies.com/applyonline.aspx", "Email": "", "Description": "Self-run, self-supported recovery houses.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "WeShine PDX (Tiny Home Villages)", "Hours": "Staffed 8:00 AM - 6:00 PM daily", "Phone": "", "Address": "3 villages (10 pods each), Portland, OR", "Website": "https://weshinepdx.org/", "Email": "shelter@weshinepdx.org", "Description": "Low-barrier transitional shelter up to 2 years. Allows 1 pet per pod (cat/dog). Couples welcome (separate pods). No sobriety/bg check.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Legal Resources", "Sub_Area": "", "Provider_Name": "Legal Aid Services of Oregon", "Hours": "Mon-Fri 9AM-12PM & 1-5PM", "Phone": "(503) 224-4086", "Address": "621 SW Morrison St #900, Portland, OR 97205", "Website": "https://www.oregonlawhelp.org", "Email": "", "Description": "Civil legal information and legal help written by Oregon attorneys.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "Multnomah County Mental Health Crisis Line", "Hours": "24/7", "Phone": "(503) 988-4888", "Address": "Multnomah County", "Website": "", "Email": "", "Description": "24/7 crisis line and Project Respond mobile crisis dispatch.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "Cascadia - Library Crisis Team", "Hours": "M/W/Th/F/S 10AM-6PM; Tue 12-8PM; Sun 10AM-5PM", "Phone": "(503) 988-5123", "Address": "801 SW 10th Ave, Portland, OR 97205", "Website": "https://multcolib.org/hours-and-locations/central-library", "Email": "", "Description": "Drop-in crisis support at Central Library.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "The Peer Company", "Hours": "", "Phone": "(503) 922-2377", "Address": "2740 SE Powell Blvd #3, Portland, OR 97202", "Website": "https://www.mhaoforegon.org/", "Email": "", "Description": "Peer support designed to meet people where they are in recovery.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "Unity Health Center", "Hours": "24/7", "Phone": "(503) 944-8000", "Address": "1225 NE 2nd Ave, Portland, OR 97232", "Website": "https://unityhealthcenter.org/", "Email": "", "Description": "24-hour mental health emergency and inpatient services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "NAMI Multnomah", "Hours": "", "Phone": "(503) 228-5692", "Address": "Portland, OR", "Website": "https://www.namimultnomah.org/", "Email": "", "Description": "Peer support groups for BIPOC, LGBTQ+, Veterans, and Families.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Pet Care", "Sub_Area": "", "Provider_Name": "PAW Team", "Hours": "Tue-Thu 10:00 AM - 3:00 PM", "Phone": "", "Address": "1718 NE 82nd Ave, Portland, OR 97220", "Website": "", "Email": "", "Description": "Pet food and supply bank. 1x/month.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Pet Care", "Sub_Area": "", "Provider_Name": "Multnomah County Animal Services", "Hours": "M/T/Th/F 11AM-5:30PM; W/Sa/Su 11AM-4:30PM", "Phone": "", "Address": "1700 W Historic Columbia River Hwy, Troutdale, OR 97060", "Website": "", "Email": "", "Description": "Community assistance pet food shelf in lobby.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Pet Care", "Sub_Area": "", "Provider_Name": "FIDO Pet Food Bank", "Hours": "3rd Sat 9AM-2PM; Wed 9AM-12PM (appt)", "Phone": "(503) 655-3663", "Address": "14186 Fir St, Oregon City, OR 97045", "Website": "https://fidoanimeals.org/post-2/", "Email": "", "Description": "Application required prior to first visit. Priority to spayed/neutered pets.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "4th Dimension - 4D Recovery (14-35yo)", "Hours": "Daily 2:00 PM - 10:00 PM", "Phone": "Assessments: (971) 610-7363; Outreach: (971) 490-5135", "Address": "324 NE 9th St, Gresham, OR 97030", "Website": "https://4drecovery.jotform.com/202886698988081", "Email": "", "Description": "Day center, IOP, peer recovery mentoring, supplemental housing, 40 Unit transition program.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "Blackburn Center (Buprenorphine Available)", "Hours": "Walk-ins M/T/Th/F 8AM-5PM; Wed 9AM-5PM", "Phone": "(971) 361-7700", "Address": "12121 E Burnside St, Portland, OR 97216", "Website": "https://centralcityconcern.org/recovery-location/recovery-at-blackburn-center/", "Email": "", "Description": "Addiction inpatient treatment, peer support, medication, group therapy. No referral needed.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "CODA (Buprenorphine+Methadone+Naltrexone)", "Hours": "", "Phone": "(503) 654-7444 / (855) SEE-CODA", "Address": "1030 NE Couch St, Portland, OR 97232", "Website": "https://codainc.org/get-help/", "Email": "", "Description": "Referral required. Residential, opioid treatment, outpatient, supportive housing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "PATH - Promoting Access to Hope", "Hours": "", "Phone": "(503) 988-9426", "Address": "Multnomah County", "Website": "https://www.multco.us/path", "Email": "Pathteam@multco.us", "Description": "Requires ROI. Detox, OP, MAT, residential, harm reduction, culturally specific care coordinators.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Arbor Lodge DoGood Shelter (All Welcome, Pets)", "Hours": "24/7 (call by 9AM)", "Phone": "(503) 512-6633", "Address": "1954 N Lombard St, Portland, OR 97217", "Website": "", "Email": "", "Description": "Low barrier, pets allowed, meals and case management.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Bethanie's Room Women's Shelter (Pets)", "Hours": "Nightly 8:00 PM - 8:00 AM (line up 7-8PM)", "Phone": "(971) 358-7774", "Address": "1015 NW 17th Ave, Portland, OR", "Website": "", "Email": "bethaniesroom@blanchethouse.org", "Description": "75 beds, women 18+ (gender-expansive). Security, peer support, pets allowed.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Burnside Shelter SAFES (Women Only, Pets)", "Hours": "Nightly 8:00 PM - 6:00 AM (line up 7:30PM)", "Phone": "(503) 227-0810", "Address": "30 SW 2nd Ave, Portland, OR", "Website": "", "Email": "", "Description": "100 beds, low barrier, first-come first-served, 18+, pets welcome.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Laurelwood Center (All Welcome, Pets) - CLOSES JUNE 2026", "Hours": "24/7", "Phone": "(503) 280-4776", "Address": "6130 SE Foster Rd, Portland, OR 97206", "Website": "https://www.tprojects.org/shelters", "Email": "Shelter.Access@tprojects.org", "Description": "NOTE: Listed as closing June 2026. 120-bed low barrier shelter.", "Status": "Verify", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Moore St. Shelter (All Welcome)", "Hours": "Nightly 8:00 PM - 6:00 AM", "Phone": "(971) 340-4010", "Address": "5325 N Williams Ave, Portland, OR", "Website": "https://www.portland.gov/shelter-services/emergency-shelters/moore-street-shelter-5325-n-williams-ave", "Email": "", "Description": "100 beds, first-come first-served, low barrier.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "River District Navigation Center - CLOSES AUGUST 2026", "Hours": "24/7", "Phone": "(503) 280-4752 / Reserve: (503) 280-4700", "Address": "1111 NW Naito Pkwy, Portland, OR 97209", "Website": "https://www.homelessassistance.us/li/river-district-navigation-center", "Email": "", "Description": "NOTE: Listed as closing August 2026. Low barrier, pets allowed.", "Status": "Verify", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Roseway DoGood - CLOSES NOVEMBER 2026", "Hours": "24/7 (call by 9AM)", "Phone": "(503) 841-5276", "Address": "9723 NE Sandy Blvd, Portland, OR 97220", "Website": "", "Email": "", "Description": "NOTE: Listed as closing November 2026. Low barrier, pets allowed.", "Status": "Verify", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Transition Projects (TPI) Resource Center", "Hours": "Daily 8:00 AM - 4:00 PM", "Phone": "(503) 280-4701", "Address": "650 NW Irving St, Portland, OR 97209", "Website": "https://www.tprojects.org/shelters", "Email": "", "Description": "All shelter referrals for men & women 18+.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "STD/HIV/AIDS", "Sub_Area": "", "Provider_Name": "Cascade AIDS Project (CAP)", "Hours": "By appointment", "Phone": "OR: (503) 223-5907; WA: (360) 200-8712", "Address": "Portland, OR / Vancouver, WA", "Website": "https://www.capnw.org/services-overview", "Email": "", "Description": "Housing, peer support, medical care, job assistance, rent/utility help for people living with HIV.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "211info", "Hours": "24/7", "Phone": "211 (Text zip to 898211)", "Address": "Multnomah County / Statewide", "Website": "https://www.211info.org", "Email": "", "Description": "Up-to-date info on utility and rental assistance.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "Community Alliance of Tenants", "Hours": "Tue 6-8PM; M/W/F/Sa 1-5PM", "Phone": "(503) 288-0130", "Address": "Portland, OR", "Website": "https://www.oregoncat.org", "Email": "", "Description": "Tenant rights hotline and eviction prevention advocacy.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "Oregon Telephone Assistance Program (Lifeline)", "Hours": "Mon-Fri 9:00 AM - 4:00 PM", "Phone": "(800) 848-4442", "Address": "Statewide", "Website": "https://www.lifeline.oregon.gov", "Email": "", "Description": "Discount on monthly phone or broadband internet for eligible low-income Oregonians.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "Our Just Future (Energy Hotline)", "Hours": "", "Phone": "(503) 405-7877 / Water: (503) 548-0217", "Address": "Portland, OR", "Website": "https://www.ourjustfuture.org", "Email": "", "Description": "Seasonal energy hotline (gas, wood, propane, electric) and water discount.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Veterans Services", "Sub_Area": "", "Provider_Name": "VA Portland CRRC (Community Resource & Referral Center)", "Hours": "M/T/W/F 7:30AM-4:30PM; Thu 10AM-4:30PM", "Phone": "(503) 808-1256 / VA Connect: (833) 983-0486", "Address": "1919 SE Belmont St, Portland, OR 97214", "Website": "https://www.va.gov/portland-health-care/locations/portland-va-clinic/", "Email": "", "Description": "Walk-in clinic for veterans experiencing/at risk of homelessness. Housing, MH, primary care, social work.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Veterans Services", "Sub_Area": "", "Provider_Name": "CCC / TPI / DoGood Veterans Program", "Hours": "Orientation 9:00 AM - 10:00 AM", "Phone": "(971) 901-7261", "Address": "1919 SE Belmont St, Portland, OR", "Website": "", "Email": "", "Description": "Housing and veteran services. Contact: Daniel Fuller (GPD).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "Janus Youth Programs / Porch Light Shelter (16-24)", "Hours": "Screenings 9AM-5PM daily; Porch Light 8:45PM-8:45AM", "Phone": "(503) 432-3986", "Address": "1635 SW Alder St, Portland, OR 97205", "Website": "https://janusyouth.org/homeless-youth/", "Email": "", "Description": "Single point of entry for homeless youth ages 16-24 in Multnomah County.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "Lines for Life YouthLine (10-24)", "Hours": "24/7 (teens 4-10PM)", "Phone": "(877) 968-8491 / Text 'teenteen' to 839863", "Address": "Statewide", "Website": "https://theyouthline.org/", "Email": "teen2teen@linesforlife.org", "Description": "Peer-to-peer crisis and help line for youth ages 10-24.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "New Avenues for Youth (NAFY) (16-24)", "Hours": "Mon-Fri 9-10AM, 1-3PM, 3:30-6PM; Sat 1-3PM, 4-6:30PM", "Phone": "(971) 312-6846", "Address": "820 SW Oak St / 470 SE 165th Ave, Portland, OR", "Website": "https://newavenues.org/drop-in-day/", "Email": "", "Description": "Drop-in day services, meals, showers, case management, housing/education/job referrals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "p;ear (15-24)", "Hours": "Tue-Fri 9:00 AM - 2:00 PM", "Phone": "(503) 228-6677", "Address": "338 NW 6th Ave, Portland, OR 97209", "Website": "https://www.pearmentor.org/what-we-do/", "Email": "", "Description": "Food, mentoring, art, education, recreation, job training.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "Portland Youth Builders (17-24)", "Hours": "Year-round enrollment", "Phone": "(503) 286-9350", "Address": "4816 SE 92nd Ave, Portland, OR 97266", "Website": "https://pybpdx.org/youth-build-program/", "Email": "apply@pybpdx.org", "Description": "High school completion, construction & IT vocational training, counseling.", "Status": "Active", "Last_Updated": "2026-12-18"}];
+        const PROVIDERS_DATA = [{"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Francis Center (Mon-Thu)", "Hours": "Mon-Thu 10:00 AM - 2:00 PM (Clothing 10AM-1:30PM); Fri-Sun Closed", "Phone": "(503) 775-6784", "Address": "6535 SE 82nd Ave, Portland, OR 97266", "Website": "https://www.franciscenterpdx.org/services-4", "Email": "", "Description": "Clothing for men, women, and children, toiletries, blankets, household items (limit 1x/month). Food pantry boxes Mon-Thu 10AM-2PM (1x/month, or 1x/week if houseless). Bring your own bags.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Hygiene 4 All (Tue, Thu, Sun)", "Hours": "Tue & Thu 3:00 PM - 9:00 PM; Sun 3:00 PM - 7:00 PM; Closed Mon, Wed, Fri, Sat", "Phone": "", "Address": "824 SE MLK Jr Blvd, Portland, OR (under Morrison Bridge)", "Website": "", "Email": "", "Description": "Last shower 45 min before close. Sanitized port-a-potties, shower trailer, household trash disposal, 1st aid packages, free clothing and bedding exchange.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Night Strike (Thursday)", "Hours": "Thu 7:30 PM - 9:00 PM", "Phone": "", "Address": "Under the Burnside Bridge, Portland, OR", "Website": "", "Email": "", "Description": "Hot meals, haircuts, feet washed, and old clothing and sleeping bags replaced.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Night Watch (Thu-Sat)", "Hours": "Thu-Sat 6:30 PM - 10:00 PM", "Phone": "(503) 220-0438", "Address": "1432 SW 13th Ave, Portland, OR", "Website": "", "Email": "", "Description": "Restrooms, hygiene items, clothing, snacks or hot meals, coffee.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "VaS Community (Mon-Sun)", "Hours": "Mon-Sun 9:00 AM - 8:00 PM", "Phone": "(971) 288-8026", "Address": "5627 SE Woodstock Blvd, Portland, OR", "Website": "", "Email": "", "Description": "Clothing, sleeping bags/tents/blankets, Narcan, sliding scale, coffee. Community center for artists. After hours recovery Tuesdays (Sounds of Recovery 9-10pm).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Mainspring PDX (Tue, Thu)", "Hours": "Tue & Thu 9:00 AM - 1:00 PM", "Phone": "(503) 233-5533", "Address": "3500 NE 82nd Ave, Portland, OR 97220", "Website": "http://www.mainspringpdx.org/clothing", "Email": "", "Description": "Clothing closet and mobile food pantry. 1 visit to clothing closet per person per month.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Woodstock Laundry", "Hours": "1st & 3rd Wednesday 10:00 AM - 12:00 PM", "Phone": "(503) 444-0383", "Address": "4740 SE Woodstock, Portland, OR 97206", "Website": "", "Email": "", "Description": "2 free loads of laundry offered twice each month.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Clothing", "Sub_Area": "", "Provider_Name": "Transition Projects Resource Center (Mon, Fri)", "Hours": "Laundry: Mon-Fri 8:30AM-7PM, Sat-Sun 8:30AM-3PM; Clothing Closet: Mon & Fri 10-11AM, Wed 1-2PM", "Phone": "(503) 280-4700", "Address": "650 NW Irving St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Laundry and clothing closet services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Asian Health & Service Center: Behavioral Health Program", "Hours": "", "Phone": "(503) 872-8822", "Address": "Portland, OR", "Website": "https://ahscpdx.org/behavioral-health/", "Email": "", "Description": "Helps Asian immigrants adjust to a new culture, access health services, and maintain social determinants of health. Language lines: English (503) 772-5893, Mandarin (503) 772-5894, Cantonese (503) 772-5895, Korean (503) 772-5896, Vietnamese (503) 772-589", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "El Jardin (Latino Peer Support/Case Management)", "Hours": "Mon-Fri 11:00 AM - 7:00 PM", "Phone": "Multco: (503) 719-7609; WashCo: (503) 530-8046", "Address": "10209 SE Division St, Bldg B Ste 100 / 351 SE Oak St, Hillsboro, OR 97123", "Website": "", "Email": "", "Description": "Low barrier culturally and linguistically specific SUD recovery and support services to the Latino community. Drop-in centers, peer support, harm reduction outreach, case management.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "The Miracles Club (African American Peer Support/Recovery)", "Hours": "Mon-Sun 8:00 AM - 10:00 PM", "Phone": "(503) 249-8559", "Address": "4200 NE MLK Jr Blvd, Portland, OR 97211", "Website": "https://www.miraclesclub.org/apply", "Email": "", "Description": "Black, peer-led recovery center providing safe spaces for marginalized, historically oppressed racial and ethnic groups. Harm reduction and recovery support.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "NARA NW (Native American)", "Hours": "", "Phone": "(503) 244-1044", "Address": "211 SE Caruthers St, Portland, OR", "Website": "", "Email": "", "Description": "Education, social services, physical health, dental health, mental health, and SUD services for American Indians and Alaska Natives.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Painted Horse Recovery (Native American)", "Hours": "", "Phone": "(971) 205-5144", "Address": "10209 SE Division St Bldg D, Portland, OR", "Website": "https://form.jotform.com/230747095245156", "Email": "", "Description": "Culturally specific well-briety services serving Native American communities.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Quest Center for Integrative Health (African American Recovery)", "Hours": "", "Phone": "(503) 238-5203", "Address": "3231 SE 50th Ave, Portland, OR 97206", "Website": "", "Email": "", "Description": "The Resilience Initiative (TRI) - Outpatient Substance Treatment at The Miracles Club. SUD treatment and non-opioid pain management. E-fax: (844) 836-7077.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Self Enhancement, Inc. (SEI)", "Hours": "Mon-Fri 8:30 AM - 5:00 PM (Community+Family Fri until 12PM)", "Phone": "(503) 249-1721 / Energy: (503) 713-5590", "Address": "3920 N Kerby Ave, Portland, OR 97227 / 310 NE Failing St, Portland, OR 97212", "Website": "", "Email": "", "Description": "Culturally responsive resources for Black youth and families. Anti-DV screening: (503) 972-3698 (Mon-Thu 10AM-4PM). Energy assistance (PGE, Pacific Power, NW Natural, water discounts).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Sunstone Way (Culturally Specific Shelters/Tiny Homes)", "Hours": "", "Phone": "(971) 428-5498", "Address": "Multiple Portland locations (Weidler, Naito, Multnomah Blvd, NE 181st)", "Website": "https://www.sunstoneway.org", "Email": "info@sunstoneway.org", "Description": "5 diverse shelter programs, 300 beds/nights. Weidler BIPOC Village (38 units), Naito Queer Affinity Village, Multnomah Safe Rest Village (100 units), Rockwood Bridge Shelter (44 rooms).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Bipoc Village (African American Tiny Homes)", "Hours": "", "Phone": "(971) 380-7594 / (503) 388-5830", "Address": "84 NE Weidler St, Portland, OR 97232", "Website": "https://www.sunstoneway.org/bipocvillage", "Email": "", "Description": "38 tiny homes for men and women of color.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Flip The Script", "Hours": "", "Phone": "(503) 412-9295", "Address": "305 SW 4th Ave, Portland, OR 97204", "Website": "https://centralcityconcern.org/blog/flip-the-script-impact-the-future/", "Email": "billy.anfield@ccconcern.org", "Description": "Re-entry program for African Americans involved with the criminal justice system. Jobs, housing, recovery, healthcare. Contact: Billy Anfield.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "The Delta Park Shelter", "Hours": "24/7 Mon-Sun (call by 9AM for daily openings)", "Phone": "(971) 453-3078", "Address": "1125 N Schmeer Rd, Portland, OR 97217", "Website": "https://multco.us/news/news-release-sunstone-way-and-multnomah-county-open-delta-park-motel-shelter-north-portland", "Email": "", "Description": "Long-term shelter with wraparound services, navigation specialists, behavioral health. Select pet rooms and couple beds.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Epiphany Counseling (BIPOC Therapy)", "Hours": "Mon-Fri 10:00 AM - 7:00 PM", "Phone": "(971) 601-3007", "Address": "1820 SW Vermont St, Suite J, Portland, OR 97219", "Website": "https://epiphanypdx.com/about", "Email": "", "Description": "John Anderson, LCSW. African-American and other racial/ethnic backgrounds, dual diagnosis, addiction, racial identity, veterans, trauma/PTSD.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "IRCO African House", "Hours": "Mon-Fri 8:30 AM - 5:00 PM", "Phone": "(503) 802-0082", "Address": "709 NE 102nd Ave, Portland, OR 97220", "Website": "https://irco.org/", "Email": "", "Description": "Job training, case management, legal services, housing, hunger relief, and senior services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "El Programa Hispano", "Hours": "Mon-Thu 8:30 AM - 4:45 PM", "Phone": "(503) 669-8350", "Address": "333 SE 223rd Ave #100, Gresham, OR 97030", "Website": "https://elprograma.org/", "Email": "communications@elprograma.org", "Description": "Education, DV/SA survivor support, community wellness, economic sustainability support for Latine community.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Puentes (Latinx Mental Health & Addiction)", "Hours": "Mon-Fri 9:00 AM - 5:00 PM", "Phone": "(503) 546-9975", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "Referral required (self or provider). Mental health & SUD counseling, outpatient addiction treatment, case management for Latinx/Hispanic community.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Lines for Life (Culturally Specific)", "Hours": "24/7 Help Lines", "Phone": "(503) 244-5211", "Address": "5100 S Macadam Ave, Suite 400, Portland, OR 97239", "Website": "https://www.linesforlife.org/get-help-now/culturally-specific-resources/", "Email": "info@linesforlife.org", "Description": "Culturally specific crisis and emotional support helplines, education, prevention.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Solutions Group NW (Latinx Addiction Recovery)", "Hours": "", "Phone": "(503) 626-1800", "Address": "3800 SW Cedar Hills Blvd #170, Beaverton, OR 97005", "Website": "https://www.solutionsgroupnw.com", "Email": "", "Description": "OP addiction treatment, SUD, DUII program, culturally-specific Latinx services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Imani Center (African American MH & Addiction)", "Hours": "Mon-Fri 8:30 AM - 4:30 PM", "Phone": "(503) 226-4060", "Address": "2040 SE Powell Blvd, Portland, OR 97202", "Website": "https://centralcityconcern.org/recovery-location/imani-center/", "Email": "imanicenter@ccconcern.org", "Description": "Individual/group counseling, peer support, limited case management for Black/African American community. Must be Multnomah County resident.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Culturally Specific", "Sub_Area": "", "Provider_Name": "Urban League of Portland", "Hours": "Mon-Fri 8:30 AM - 5:00 PM", "Phone": "(503) 280-2600", "Address": "10 N Russell St, Portland, OR 97227", "Website": "https://ulpdx.org/", "Email": "", "Description": "Workforce development, housing assistance, community health, senior services, youth/education, advocacy.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Rose Haven Women's Day Shelter", "Hours": "Mon & Fri 9AM-Noon; Tue-Thu 9AM-Noon & 1-4PM (Wed PM family)", "Phone": "(503) 248-6364", "Address": "1740 NW Glisan St, Portland, OR", "Website": "https://rosehaven.org/services/", "Email": "", "Description": "Resource navigation, counseling, meals, clinic, showers, clothing, mailboxes, bus tickets, laundry, computer lab, baby/kids supplies.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Good Circumstance", "Hours": "Mon-Fri 8:00 AM - 4:00 PM", "Phone": "", "Address": "24 NW 2nd Ave, Portland, OR 97209", "Website": "", "Email": "", "Description": "Space for women: reading materials, peer listening & co-regulation, free internet/computers, pool table, piano, art supplies.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Join Day Center", "Hours": "Mon/Wed/Fri/Sat/Sun 9AM-5PM; Tue/Thu 10AM-4PM", "Phone": "(503) 232-2031", "Address": "1435 NE 81st Ave, Suite 100, Portland, OR 97213", "Website": "https://joinpdx.org/", "Email": "", "Description": "Showers, restrooms, mailing address, internet, clothing, hygiene kits, bus tickets, employment assistance, family & pet food.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Transition Projects Resource Center", "Hours": "Mon-Fri 8:30AM-7PM; Sat-Sun 8:30AM-3PM", "Phone": "(503) 280-4700", "Address": "650 NW Irving St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Restrooms, showers, laundry, weekly lockers, haircuts, shelter referrals, mail services Mon-Sat.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "13 Salmon Shower Project (First Unitarian)", "Hours": "Wed & Thu 12:00 PM - 4:00 PM", "Phone": "", "Address": "SW 13th Ave & Salmon St, Portland, OR", "Website": "https://www.firstunitarianportland.org/13-salmon-shower-project/", "Email": "", "Description": "Showers, clothing, coffee/snacks, respite, hygiene supplies. First come first served, ADA accessible.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "City Day Storage Facility", "Hours": "Mon-Sun 7:00 AM - 8:00 PM (except holidays)", "Phone": "", "Address": "435 NW Glisan St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Free day storage, holds for 30 days. Must show ID or have photo taken.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "PDX Saints Love", "Hours": "Mon/Tue/Thu 9AM-2PM; Fri 1-4PM (to-go meals only)", "Phone": "", "Address": "247 SE 82nd Ave, Portland, OR 97215", "Website": "", "Email": "", "Description": "Warm meals, clothing, hygiene/seasonal gear, harm reduction, showers/laundry, peer support, case management, referrals, device charging.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Pathfinders Network (Resilience & Recovery Project)", "Hours": "Mon-Fri 9:00 AM - 5:00 PM", "Phone": "(503) 616-8462", "Address": "7901 NE Glisan St, Portland, OR", "Website": "https://www.thepathfindernetwork.org/programs/community-corrections-programs/", "Email": "mltpeers@thepathfindernetwork.org", "Description": "Wraparound peer support, drop-in computers/food, transition/reentry support, recovery groups.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Comfort Zone", "Hours": "Mon-Fri 11:00 AM - 4:00 PM", "Phone": "(503) 597-3992", "Address": "10130 SW Nimbus Ave, Suite D2, Tigard, OR 97223", "Website": "https://www.comfortzonenn.org/what-is-comfort-zone", "Email": "", "Description": "Peer-run drop-in center. Affinity groups, monthly outings, harm reduction supplies, clothing closet, free frozen meals & coffee.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Urban Alchemy - Oasis", "Hours": "Mon-Sun 6:00 AM - 10:00 PM", "Phone": "(971) 269-0024", "Address": "621 NW Hoyt St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Laundry, showers, coffee, hot water, meals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Day Services", "Sub_Area": "", "Provider_Name": "Ecumenical Ministries of Oregon HIV Day Center", "Hours": "Mon-Fri 9:00 AM - 4:00 PM", "Phone": "(503) 460-3822", "Address": "2941 NE Ainsworth St, Portland, OR", "Website": "", "Email": "", "Description": "HIV-positive <300% FPL with medical need/case manager referral. Hot meals, counseling, phone/mail, WiFi, laundry, showers, clothing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Bridgeway", "Hours": "24/7 screening & admissions", "Phone": "(503) 399-5597", "Address": "Salem / Oregon", "Website": "https://bridgewayrecovery.com/residential-treatment-services/medical-detox/", "Email": "", "Description": "Medically monitored detox (alcohol, fentanyl, heroin, opiates, meth). Avg stay 7 days. Does NOT accept benzo detox or Trillium.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Buckley", "Hours": "24/7 pre-screening", "Phone": "(541) 762-4300 / Prescreen: (541) 762-4575", "Address": "640 W 7th Ave, Eugene, OR 97402", "Website": "", "Email": "", "Description": "Accepts stimulant, opiate, alcohol (no benzo). MAT referral to local clinic. 4-10 days.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Cedarhills", "Hours": "24/7 assessment", "Phone": "(503) 974-3600", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "Inpatient treatment for substance abuse, mental health, and crisis stabilization.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Fora Health (Buprenorphine + Naltrexone)", "Hours": "Arrive by 7:30 AM Mon-Sun (OHP only weekends)", "Phone": "(503) 535-1151", "Address": "10230 SE Cherry Blossom Dr, Portland, OR 97216", "Website": "", "Email": "", "Description": "Withdrawal management. Privately insured/out-of-area call Mon-Fri 7:30AM-4:30PM first.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Hooper Detox Stabilization Center", "Hours": "Admission: Mon-Fri 6:45 AM - 7:45 AM", "Phone": "(503) 238-2067", "Address": "1535 N Williams Ave, Portland, OR 97227", "Website": "", "Email": "", "Description": "24-hr nursing, Suboxone, methadone care, infectious disease screening, acupuncture, meals, recovery meetings.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Lifeline Connections (No Longer Accepts OHP)", "Hours": "24/7 bed check", "Phone": "(360) 397-8246 ext. 40000 / Admit: ext. 30500", "Address": "1601 E 4th Plain Blvd Bldg 17 Ste A212, Vancouver, WA 98661", "Website": "", "Email": "", "Description": "3-5 day stay, 16 beds. Cannot take pregnant women or benzo taper.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Powerhouse (Subutex + Benzo + Naltrexone)", "Hours": "Call at 8:30 AM", "Phone": "(541) 614-4437", "Address": "3955 OR-18, Otis, OR 97368", "Website": "https://rehabs.org/power-house-detox/", "Email": "", "Description": "Can provide a ride. Only OHP and Health Share accepted. Does not provide methadone.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Recovery Works NW", "Hours": "Call to start intake", "Phone": "(971) 353-6918 / (503) 906-9995", "Address": "Portland, OR", "Website": "https://www.recoveryworksnw.com/services", "Email": "detox@recoveryworksnw.com", "Description": "Buprenorphine + Naltrexone (incl. long acting injectable). Self-refer allowed. Inpatient detox, OP, DUI, CADC, peer support.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Rose City Detox", "Hours": "Appointment based only", "Phone": "(503) 919-3199", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "Buprenorphine available. Phone screen + background check required. OHP, private insurance, self-pay. Phones held first 72 hrs.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "The Recovery Village", "Hours": "24/7 intake & screening", "Phone": "(855) 387-3291", "Address": "5114 NE 94th Ave, Vancouver, WA 98662 (Detox) / Ridgefield, WA (Res.)", "Website": "https://www.therecoveryvillage.com/locations/ridgefield/", "Email": "", "Description": "Accepts benzos, opiates, alcohol, stimulants (res). Transportation help. OHP case by case. 5-10 day detox, 30-45 day residential.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Detox", "Sub_Area": "", "Provider_Name": "Unity Center for Behavioral Health", "Hours": "24/7 walk-in / call first", "Phone": "(503) 944-8000", "Address": "1225 NE 2nd Ave, Portland, OR 97232", "Website": "", "Email": "", "Description": "Buprenorphine + Methadone + Naltrexone. 8-9 beds (recliners). Emergency medical detox & MH crisis stabilization.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Call To Safety", "Hours": "24/7 Crisis Line", "Phone": "(888) 235-5333", "Address": "Portland Metro", "Website": "https://calltosafety.org/services/shelter-space/", "Email": "", "Description": "Coordinates available DV shelter space across Portland Metro. All genders, youth advocate on staff.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Raphael House", "Hours": "24/7 Hotline", "Phone": "(503) 222-6222 / DVRM: (503) 504-8895", "Address": "Portland, OR", "Website": "", "Email": "ryoung@raphaelhouse.com", "Description": "Domestic Violence Recovery Mentor team (Rachel Young). Safety planning, recovery support, housing/food, legal/DHS guidance.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Volunteers of America Oregon Home Free", "Hours": "Mon-Fri 9:00 AM - 5:00 PM", "Phone": "(503) 771-5503 / (888) 771-5503 / RO Hotline: (503) 802-0506", "Address": "3910 SE Stark St, Portland, OR", "Website": "", "Email": "emergencyservices@voaor.org", "Description": "DV advocacy and restraining order hotline.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "YWCA Domestic Violence", "Hours": "", "Phone": "(971) 601-0349", "Address": "Portland, OR", "Website": "", "Email": "GetServices@ywcapdx.org", "Description": "Restraining orders, ACP, Crime Victims Comp, shelter assessment, VAWA advocacy.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Bradley Angle House", "Hours": "24/7 Crisis Line", "Phone": "(503) 281-2442", "Address": "Portland, OR", "Website": "https://bradleyangle.org/", "Email": "", "Description": "DV shelter for women & children. Culturally specific services for women of color and LGBTQ+ community.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Sexual Assault Resource Center (SARC)", "Hours": "24/7 Crisis Line", "Phone": "(503) 640-5311 / Spanish: (503) 232-4448", "Address": "Portland Metro", "Website": "https://sarcoregon.org/", "Email": "", "Description": "Teen/adult survivors of sexual assault/abuse. Proyecto Unica Spanish crisis line and support.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "Clackamas Women's Services", "Hours": "24/7 Hotline", "Phone": "(888) 654-2288", "Address": "Clackamas County, OR", "Website": "https://www.cwsor.org/", "Email": "", "Description": "Shelter and transitional support for women leaving abusive relationships.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "National Domestic Violence Hotline", "Hours": "24/7", "Phone": "(800) 799-SAFE", "Address": "National", "Website": "https://www.thehotline.org/", "Email": "", "Description": "24/7 national support and connection to local services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "RAINN", "Hours": "24/7", "Phone": "(800) 656-HOPE", "Address": "National", "Website": "https://www.rainn.org/resources", "Email": "", "Description": "Rape, Abuse, Incest National Network 24/7 hotline.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "The Gateway Center", "Hours": "Mon-Fri 9:00 AM - 4:00 PM", "Phone": "(503) 988-6400", "Address": "Portland, OR", "Website": "", "Email": "", "Description": "DV & sexual violence survivor services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Domestic Violence", "Sub_Area": "", "Provider_Name": "West Women & Children's Shelter", "Hours": "24/7 Hotline", "Phone": "(503) 731-3900", "Address": "Confidential location", "Website": "", "Email": "west.womens@gmail.com", "Description": "Emergency shelter, crisis intervention, safety planning, food/clothing, emergency cell phones & transport.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Central City Concern Employment Access Center", "Hours": "Mon-Fri 8:00 AM - 5:00 PM", "Phone": "(503) 226-7387", "Address": "2 NW 2nd Ave, Portland, OR 97209", "Website": "", "Email": "", "Description": "Referral form required. Requires I-9 tax documents, ID, and phone prior to enrollment.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Constructing Hope (Pre-Apprenticeship)", "Hours": "Quarterly cohorts (Jan, Apr, Jul, Sep)", "Phone": "", "Address": "Portland, OR", "Website": "https://www.constructinghope.org/application/", "Email": "", "Description": "Free 10-week construction & life skills pre-apprenticeship. 18+, HS/GED, drug screen, OSHA 10, CPR, flagging, gear included.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Goodwill Job Connection", "Hours": "", "Phone": "", "Address": "Portland Metro", "Website": "https://meetgoodwill.org/job-connection-home/", "Email": "", "Description": "1:1 job assistance, resume/cover letter, job fairs, $40 clothing voucher, free computer & ESL classes.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Ground Score Association", "Hours": "Mon-Fri 8:00 AM - 9:30 AM (Shift drawing Tue/Thu 8:45 AM)", "Phone": "", "Address": "624 NW Couch St, Portland, OR 97209", "Website": "https://www.groundscoreassociation.org/", "Email": "hello@groundscoreassociation.org", "Description": "Low-barrier employment via random drawing. Daytime storage, coffee, snacks, power, phone, restrooms.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "Prosper Portland", "Hours": "", "Phone": "(503) 823-3200", "Address": "220 NW 2nd Ave, Suite 200, Portland, OR 97209", "Website": "https://prosperportland.us/our-work/community-workforce-navigator-program/", "Email": "Fleck-RoseteA@ProsperPortland.us", "Description": "Community Workforce Navigator: resume help, interview practice, job leads, non-workforce resource navigation.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "SE Works", "Hours": "Mon-Fri 8:00 AM - 4:00 PM", "Phone": "(503) 772-2300", "Address": "8044 SE Harold St, Portland, OR", "Website": "https://seworks.org/job-seekers/career-advising/", "Email": "skillsteam@seworks.org", "Description": "Walk-in assessment. Peer support, ID/work clothes/phone support, 1:1 advising, GED, Dress for Success.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Employment & Training", "Sub_Area": "", "Provider_Name": "WorkSource Oregon", "Hours": "Mon 8:30-12; Tue/Thu 9:30-12 & 1:30-4:30", "Phone": "(503) 226-7387", "Address": "Portland Metro", "Website": "https://worksourceportlandmetro.org/get-started/", "Email": "", "Description": "Free one-stop career center, job counselors, training experts.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Clay St Table Pantry", "Hours": "4th Thu of month 11:00 AM - 12:00 PM", "Phone": "", "Address": "1314 SW Park Ave, Portland, OR 97201", "Website": "", "Email": "", "Description": "Open to everyone. Also hot meals Thu-Sat evening via Operation Nightwatch.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "First Baptist EFB", "Hours": "Mon & Thu 2:00 PM - 4:00 PM", "Phone": "", "Address": "909 SW 11th Ave, Portland, OR 97205", "Website": "", "Email": "", "Description": "Free hot meals, clothing, toiletries, groceries as supplies allow.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Free Food Market at PSU South Park Blocks", "Hours": "2nd Mon of month 9:30 AM - 11:00 AM", "Phone": "", "Address": "1914 SW Park Ave, Portland, OR (behind Shattuck Hall)", "Website": "", "Email": "", "Description": "Bring bags. Open to general public, PSU students & staff.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Lift Urban Portland", "Hours": "Thu & Fri 3:00 PM - 6:00 PM (lottery 2:00-2:25 PM)", "Phone": "", "Address": "1838 SW Jefferson St, Portland, OR 97201", "Website": "", "Email": "", "Description": "Tue 3-6PM for mobility challenges by appt (waitlist online).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SW Portland/Downtown", "Provider_Name": "Neighborhood House", "Hours": "Mon & Wed 10AM-4PM (closed 12-1); Thu 2-6PM", "Phone": "", "Address": "3445 SW Moss St, Portland, OR 97219", "Website": "https://nhpdx.org/food-security", "Email": "", "Description": "Food pantry with delivery options available.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NW Portland/Downtown", "Provider_Name": "Blanchet House", "Hours": "Bfast 6:30-7:25AM; Lunch 11:30AM-12:25PM; Dinner 5-5:55PM", "Phone": "", "Address": "310 NW Glisan St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Free cafe-style meals (breakfast, lunch, dinner).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NW Portland/Downtown", "Provider_Name": "Portland Rescue Mission", "Hours": "Daily: Bfast 7:00 AM; Dinner 6:00 PM", "Phone": "", "Address": "111 W Burnside St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Free meals 7 days/week. Also mail, showers, clothing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NW Portland/Downtown", "Provider_Name": "William Temple House", "Hours": "Tue-Thu 11:00 AM - 2:00 PM (arrive by 1:30 PM)", "Phone": "", "Address": "2023 NW Hoyt St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Shopping-style pantry up to 2x/month. Bring ID if possible.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "North Portland", "Provider_Name": "Hand Up - The People's Pantry", "Hours": "Mon & Tue 12-4PM; 4th Sat 10AM-1PM", "Phone": "", "Address": "4115 N Mississippi Ave Ste 5, Portland, OR 97217 (Q Center)", "Website": "", "Email": "", "Description": "Can visit once per week.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "North Portland", "Provider_Name": "St John's Food Share", "Hours": "Mon & Fri 10AM-4PM; Wed 10AM-12PM", "Phone": "", "Address": "8100 N Lombard St, Portland, OR 97203", "Website": "", "Email": "", "Description": "No service area restrictions. Shopping-style pantry.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "NE Portland", "Provider_Name": "Northeast Emergency Food Program", "Hours": "Thu & Sat 9:30AM-12PM; Tue 4-6:30PM (Spanish primary)", "Phone": "", "Address": "4800 NE 72nd Ave, Portland, OR 97218", "Website": "", "Email": "", "Description": "Lottery style, self-service shopping experience.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SE Portland", "Provider_Name": "Francis Center Food Pantry", "Hours": "Mon-Thu 10:00 AM - 2:00 PM", "Phone": "", "Address": "6535 SE 82nd Ave, Portland, OR 97266", "Website": "", "Email": "", "Description": "1x/month unless houseless (1x/week). Bring own bags.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "SE Portland", "Provider_Name": "Rahab's Sisters", "Hours": "Wed 2-4PM (lunch); Fri 5-8PM (dinner)", "Phone": "", "Address": "232 SE 80th Ave, Portland, OR 97215", "Website": "", "Email": "", "Description": "Open to all women, trans, and nonbinary people.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "Gresham / East Portland / Fairview", "Provider_Name": "Black Community Food Center / Pantry", "Hours": "Wed & Fri 2-4:30PM; Thu 3-6PM", "Phone": "", "Address": "4450 NE 131st St, Portland, OR 97230", "Website": "", "Email": "", "Description": "Community food pantry.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "All Areas", "Provider_Name": "Lasagna Love", "Hours": "Request online anytime", "Phone": "", "Address": "Delivery across Portland Metro", "Website": "https://lasagnalove.org/request-a-meal/", "Email": "", "Description": "Volunteer lasagna chefs matched to individuals/families in need.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "All Areas", "Provider_Name": "Snowcap", "Hours": "Mon-Fri 10AM-2PM; Mon & Wed 6-8PM", "Phone": "", "Address": "17805 SE Stark St, Portland, OR 97233", "Website": "", "Email": "", "Description": "Major East County food pantry and clothing center.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Food/Meals", "Sub_Area": "All Areas", "Provider_Name": "Pongo Fund", "Hours": "4th Sunday of month (appt required 7 days prior)", "Phone": "(503) 939-7555", "Address": "3632 SE 20th Ave, Portland, OR 97202", "Website": "", "Email": "", "Description": "Pet food bank. First visit requires appointment.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "Healing Tides Counseling", "Hours": "", "Phone": "(971) 910-8918", "Address": "422 SE 79th Ave #202, Portland, OR 97215", "Website": "https://healingtidescounseling.com/", "Email": "", "Description": "Trauma-informed therapy, SUD, LGBTQIA2S+, gender-affirming care.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "Naito Village (LGBTQIA+ Tiny Homes)", "Hours": "Referral only (via 311)", "Phone": "(971) 380-7592", "Address": "2185 SW Naito Pkwy, Portland, OR", "Website": "https://www.portland.gov/shelter-services/city-alternative-shelters/sw-naito-village-2185-sw-naito-pkwy", "Email": "", "Description": "Low barrier tiny homes for LGBTQIA2S+ individuals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "Trevor Project (Crisis Hotline)", "Hours": "24/7", "Phone": "(866) 488-7386", "Address": "National", "Website": "https://www.thetrevorproject.org/", "Email": "", "Description": "24-hour crisis intervention & suicide prevention for LGBTQ+ youth.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "EQUI Institute (Marie Equi Center)", "Hours": "Mon-Thu 10AM-4PM; Fri 10AM-2PM", "Phone": "", "Address": "Portland, OR", "Website": "https://www.marieequi.center/service-center", "Email": "", "Description": "Peer support, harm reduction/Narcan, systems navigation, housing retention, computer access, mail for unhoused LGBTQAI2S+.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "SMYRC (Ages 13-23)", "Hours": "Downtown: Mon-Fri 9-10AM, 1-3PM, 3:30-6PM; Sat 1-3PM, 4-6:30PM", "Phone": "", "Address": "820 SW Oak St / 470 SE 165th Ave, Portland, OR", "Website": "", "Email": "", "Description": "Safe space for queer/trans youth 13-23. Gender-affirming gear, clothing, pantry, hygiene, counseling.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Gender-Identity/LGBTQIA+ Specific", "Sub_Area": "", "Provider_Name": "True Colors Recovery", "Hours": "Sun-Fri 2:00 PM - 10:00 PM; Closed Sat", "Phone": "(971) 252-1943", "Address": "3807 NE MLK Jr Blvd, Portland, OR 97212", "Website": "https://www.truecolorsrecovery.org/services", "Email": "", "Description": "LGBTQIA2S+ recovery community center. Mutual-aid, STD/Hep C testing, navigation fairs.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Harm Reduction", "Sub_Area": "", "Provider_Name": "Multnomah County Syringe Service Schedule", "Hours": "Varies by site", "Phone": "", "Address": "Multnomah County", "Website": "https://multco.us/file/syringe_services_schedule/download", "Email": "", "Description": "Official English & Spanish syringe service schedules.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Harm Reduction", "Sub_Area": "", "Provider_Name": "Comfort Zone", "Hours": "Mon-Fri 11:00 AM - 4:00 PM", "Phone": "(503) 597-3992", "Address": "10130 SW Nimbus Ave Ste D2, Tigard, OR 97223", "Website": "https://www.comfortzonenn.org/what-is-comfort-zone", "Email": "", "Description": "Peer-run drop-in center with harm reduction supplies, safer sex products, clothing, frozen meals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Cascadia Urgent Walk-up Clinic", "Hours": "Mon-Fri 7AM-9PM; Sat-Sun 9AM-9PM", "Phone": "(503) 674-7777", "Address": "4212 SE Division St, Portland, OR 97206", "Website": "https://cascadiahealth.org/services/crisis-intervention/", "Email": "", "Description": "Wrap-around crisis services, counseling, emergency meds, refills, OHP sign-up help.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "DoGood VIMO Medical Respite", "Hours": "Doctor/ER referral required", "Phone": "(971) 500-9163", "Address": "1707 NE 82nd Ave, Portland, OR 97220", "Website": "", "Email": "VIMO@dogoodmultnomah.org", "Description": "Voluntary isolation / respite shelter for acute health incidents.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Portland Street Medicine (Foot Care & Outreach)", "Hours": "2nd Thu at Blanchet House / Street rounds", "Phone": "(503) 501-1231 / (971) 380-7975", "Address": "Street-based / 310 NW Glisan St", "Website": "https://www.portlandstreetmedicine.org/", "Email": "", "Description": "Medical care & foot care for houseless folks. Free shoes included.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Old Town Clinic", "Hours": "M/T/Th/F 8AM-5PM; Wed 9AM-5PM", "Phone": "(503) 228-4533", "Address": "727 W Burnside St, Portland, OR 97209", "Website": "", "Email": "", "Description": "Primary care and wrap-around health services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Outside In (Medical Clinic)", "Hours": "M/Th/F 8:30AM-5PM; T/W 8:30AM-7:30PM", "Phone": "(503) 535-3860", "Address": "1132 SW 13th Ave / 16144 E Burnside St, Portland, OR", "Website": "https://outsidein.org/", "Email": "", "Description": "Primary care, acute/chronic disease, HIV/STI testing, behavioral health, dental screening, mobile clinic.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Oregon Lions Club (Eye/Hearing Care)", "Hours": "", "Phone": "", "Address": "Statewide", "Website": "https://olshf.org/get-help", "Email": "", "Description": "Eye and hearing exams and care via online referral.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Health Care", "Sub_Area": "", "Provider_Name": "Recuperative Care Program (CCC Evergreen Crossing)", "Hours": "Mon-Fri 8:00 AM - 5:00 PM", "Phone": "(503) 517-0321", "Address": "8225 NE Wasco St, Portland, OR 97220", "Website": "", "Email": "", "Description": "2-6 week medical recovery program for unhoused individuals. Hospital/clinic referral required.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Coordinated Access Lines (Tri-County + Clark)", "Hours": "Varies by county", "Phone": "Multco: (844) 765-9384; WashCo: (503) 640-3263; Clackamas: (503) 655-8575; Clark: (360) 695-9677", "Address": "Portland Metro", "Website": "", "Email": "", "Description": "Central entry for housing assessment/waitlists. Youth <25: (503) 432-3986; DV: (503) 235-5333; Vets: (855) 425-5544; Families: 211.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "CCC Housing", "Hours": "Mon-Fri 8:00 AM - 4:30 PM", "Phone": "(503) 525-8483", "Address": "523 NW Everett St, Portland, OR 97209", "Website": "https://centralcityconcern.org/services/housing/housing-waitlists/", "Email": "", "Description": "3-12 month process. Recovery housing, low-barrier, Section 8, HIV-specialized affordable housing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Bridges to Change (Transitional Housing)", "Hours": "", "Phone": "(503) 465-2749", "Address": "7916 SE Foster Rd Ste 201, Portland, OR 97206", "Website": "https://bridgestochange.com/", "Email": "", "Description": "Transitional housing for corrections, stabilization, and treatment. Mentor services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Iron Tribe Network", "Hours": "", "Phone": "(503) 344-6710", "Address": "17763 SE 82nd Dr Suite A, Gladstone, OR 97027", "Website": "https://www.irontribenetwork.org/services/housing/clean-and-sober-recovery-housing/", "Email": "", "Description": "21 self-pay clean & sober houses for individuals/families across Portland Metro & Willamette Valley.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "Oxford House", "Hours": "Apply online", "Phone": "", "Address": "Multiple Oregon locations", "Website": "https://www.oxfordvacancies.com/applyonline.aspx", "Email": "", "Description": "Self-run, self-supported recovery houses.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Housing Services", "Sub_Area": "", "Provider_Name": "WeShine PDX (Tiny Home Villages)", "Hours": "Staffed 8:00 AM - 6:00 PM daily", "Phone": "", "Address": "3 villages (10 pods each), Portland, OR", "Website": "https://weshinepdx.org/", "Email": "shelter@weshinepdx.org", "Description": "Low-barrier transitional shelter up to 2 years. Allows 1 pet per pod (cat/dog). Couples welcome (separate pods). No sobriety/bg check.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Legal Resources", "Sub_Area": "", "Provider_Name": "Legal Aid Services of Oregon", "Hours": "Mon-Fri 9AM-12PM & 1-5PM", "Phone": "(503) 224-4086", "Address": "621 SW Morrison St #900, Portland, OR 97205", "Website": "https://www.oregonlawhelp.org", "Email": "", "Description": "Civil legal information and legal help written by Oregon attorneys.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "Multnomah County Mental Health Crisis Line", "Hours": "24/7", "Phone": "(503) 988-4888", "Address": "Multnomah County", "Website": "", "Email": "", "Description": "24/7 crisis line and Project Respond mobile crisis dispatch.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "Cascadia - Library Crisis Team", "Hours": "M/W/Th/F/S 10AM-6PM; Tue 12-8PM; Sun 10AM-5PM", "Phone": "(503) 988-5123", "Address": "801 SW 10th Ave, Portland, OR 97205", "Website": "https://multcolib.org/hours-and-locations/central-library", "Email": "", "Description": "Drop-in crisis support at Central Library.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "The Peer Company", "Hours": "", "Phone": "(503) 922-2377", "Address": "2740 SE Powell Blvd #3, Portland, OR 97202", "Website": "https://www.mhaoforegon.org/", "Email": "", "Description": "Peer support designed to meet people where they are in recovery.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "Unity Health Center", "Hours": "24/7", "Phone": "(503) 944-8000", "Address": "1225 NE 2nd Ave, Portland, OR 97232", "Website": "https://unityhealthcenter.org/", "Email": "", "Description": "24-hour mental health emergency and inpatient services.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Mental Health Resources", "Sub_Area": "", "Provider_Name": "NAMI Multnomah", "Hours": "", "Phone": "(503) 228-5692", "Address": "Portland, OR", "Website": "https://www.namimultnomah.org/", "Email": "", "Description": "Peer support groups for BIPOC, LGBTQ+, Veterans, and Families.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Pet Care", "Sub_Area": "", "Provider_Name": "PAW Team", "Hours": "Tue-Thu 10:00 AM - 3:00 PM", "Phone": "", "Address": "1718 NE 82nd Ave, Portland, OR 97220", "Website": "", "Email": "", "Description": "Pet food and supply bank. 1x/month.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Pet Care", "Sub_Area": "", "Provider_Name": "Multnomah County Animal Services", "Hours": "M/T/Th/F 11AM-5:30PM; W/Sa/Su 11AM-4:30PM", "Phone": "", "Address": "1700 W Historic Columbia River Hwy, Troutdale, OR 97060", "Website": "", "Email": "", "Description": "Community assistance pet food shelf in lobby.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Pet Care", "Sub_Area": "", "Provider_Name": "FIDO Pet Food Bank", "Hours": "3rd Sat 9AM-2PM; Wed 9AM-12PM (appt)", "Phone": "(503) 655-3663", "Address": "14186 Fir St, Oregon City, OR 97045", "Website": "https://fidoanimeals.org/post-2/", "Email": "", "Description": "Application required prior to first visit. Priority to spayed/neutered pets.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "4th Dimension - 4D Recovery (14-35yo)", "Hours": "Daily 2:00 PM - 10:00 PM", "Phone": "Assessments: (971) 610-7363; Outreach: (971) 490-5135", "Address": "324 NE 9th St, Gresham, OR 97030", "Website": "https://4drecovery.jotform.com/202886698988081", "Email": "", "Description": "Day center, IOP, peer recovery mentoring, supplemental housing, 40 Unit transition program.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "Blackburn Center (Buprenorphine Available)", "Hours": "Walk-ins M/T/Th/F 8AM-5PM; Wed 9AM-5PM", "Phone": "(971) 361-7700", "Address": "12121 E Burnside St, Portland, OR 97216", "Website": "https://centralcityconcern.org/recovery-location/recovery-at-blackburn-center/", "Email": "", "Description": "Addiction inpatient treatment, peer support, medication, group therapy. No referral needed.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "CODA (Buprenorphine+Methadone+Naltrexone)", "Hours": "", "Phone": "(503) 654-7444 / (855) SEE-CODA", "Address": "1030 NE Couch St, Portland, OR 97232", "Website": "https://codainc.org/get-help/", "Email": "", "Description": "Referral required. Residential, opioid treatment, outpatient, supportive housing.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Recovery/Treatment", "Sub_Area": "", "Provider_Name": "PATH - Promoting Access to Hope", "Hours": "", "Phone": "(503) 988-9426", "Address": "Multnomah County", "Website": "https://www.multco.us/path", "Email": "Pathteam@multco.us", "Description": "Requires ROI. Detox, OP, MAT, residential, harm reduction, culturally specific care coordinators.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Arbor Lodge DoGood Shelter (All Welcome, Pets)", "Hours": "24/7 (call by 9AM)", "Phone": "(503) 512-6633", "Address": "1954 N Lombard St, Portland, OR 97217", "Website": "", "Email": "", "Description": "Low barrier, pets allowed, meals and case management.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Bethanie's Room Women's Shelter (Pets)", "Hours": "Nightly 8:00 PM - 8:00 AM (line up 7-8PM)", "Phone": "(971) 358-7774", "Address": "1015 NW 17th Ave, Portland, OR", "Website": "", "Email": "bethaniesroom@blanchethouse.org", "Description": "75 beds, women 18+ (gender-expansive). Security, peer support, pets allowed.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Burnside Shelter SAFES (Women Only, Pets)", "Hours": "Nightly 8:00 PM - 6:00 AM (line up 7:30PM)", "Phone": "(503) 227-0810", "Address": "30 SW 2nd Ave, Portland, OR", "Website": "", "Email": "", "Description": "100 beds, low barrier, first-come first-served, 18+, pets welcome.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Laurelwood Center (All Welcome, Pets) - CLOSES JUNE 2026", "Hours": "24/7", "Phone": "(503) 280-4776", "Address": "6130 SE Foster Rd, Portland, OR 97206", "Website": "https://www.tprojects.org/shelters", "Email": "Shelter.Access@tprojects.org", "Description": "NOTE: Listed as closing June 2026. 120-bed low barrier shelter.", "Status": "Verify", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Moore St. Shelter (All Welcome)", "Hours": "Nightly 8:00 PM - 6:00 AM", "Phone": "(971) 340-4010", "Address": "5325 N Williams Ave, Portland, OR", "Website": "https://www.portland.gov/shelter-services/emergency-shelters/moore-street-shelter-5325-n-williams-ave", "Email": "", "Description": "100 beds, first-come first-served, low barrier.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "River District Navigation Center - CLOSES AUGUST 2026", "Hours": "24/7", "Phone": "(503) 280-4752 / Reserve: (503) 280-4700", "Address": "1111 NW Naito Pkwy, Portland, OR 97209", "Website": "https://www.homelessassistance.us/li/river-district-navigation-center", "Email": "", "Description": "NOTE: Listed as closing August 2026. Low barrier, pets allowed.", "Status": "Verify", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Roseway DoGood - CLOSES NOVEMBER 2026", "Hours": "24/7 (call by 9AM)", "Phone": "(503) 841-5276", "Address": "9723 NE Sandy Blvd, Portland, OR 97220", "Website": "", "Email": "", "Description": "NOTE: Listed as closing November 2026. Low barrier, pets allowed.", "Status": "Verify", "Last_Updated": "2026-12-18"}, {"Category": "Shelters", "Sub_Area": "", "Provider_Name": "Transition Projects (TPI) Resource Center", "Hours": "Daily 8:00 AM - 4:00 PM", "Phone": "(503) 280-4701", "Address": "650 NW Irving St, Portland, OR 97209", "Website": "https://www.tprojects.org/shelters", "Email": "", "Description": "All shelter referrals for men & women 18+.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "STD/HIV/AIDS", "Sub_Area": "", "Provider_Name": "Cascade AIDS Project (CAP)", "Hours": "By appointment", "Phone": "OR: (503) 223-5907; WA: (360) 200-8712", "Address": "Portland, OR / Vancouver, WA", "Website": "https://www.capnw.org/services-overview", "Email": "", "Description": "Housing, peer support, medical care, job assistance, rent/utility help for people living with HIV.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "211info", "Hours": "24/7", "Phone": "211 (Text zip to 898211)", "Address": "Multnomah County / Statewide", "Website": "https://www.211info.org", "Email": "", "Description": "Up-to-date info on utility and rental assistance.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "Community Alliance of Tenants", "Hours": "Tue 6-8PM; M/W/F/Sa 1-5PM", "Phone": "(503) 288-0130", "Address": "Portland, OR", "Website": "https://www.oregoncat.org", "Email": "", "Description": "Tenant rights hotline and eviction prevention advocacy.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "Oregon Telephone Assistance Program (Lifeline)", "Hours": "Mon-Fri 9:00 AM - 4:00 PM", "Phone": "(800) 848-4442", "Address": "Statewide", "Website": "https://www.lifeline.oregon.gov", "Email": "", "Description": "Discount on monthly phone or broadband internet for eligible low-income Oregonians.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Utility/Rent Assistance", "Sub_Area": "", "Provider_Name": "Our Just Future (Energy Hotline)", "Hours": "", "Phone": "(503) 405-7877 / Water: (503) 548-0217", "Address": "Portland, OR", "Website": "https://www.ourjustfuture.org", "Email": "", "Description": "Seasonal energy hotline (gas, wood, propane, electric) and water discount.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Veterans Services", "Sub_Area": "", "Provider_Name": "VA Portland CRRC (Community Resource & Referral Center)", "Hours": "M/T/W/F 7:30AM-4:30PM; Thu 10AM-4:30PM", "Phone": "(503) 808-1256 / VA Connect: (833) 983-0486", "Address": "1919 SE Belmont St, Portland, OR 97214", "Website": "https://www.va.gov/portland-health-care/locations/portland-va-clinic/", "Email": "", "Description": "Walk-in clinic for veterans experiencing/at risk of homelessness. Housing, MH, primary care, social work.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Veterans Services", "Sub_Area": "", "Provider_Name": "CCC / TPI / DoGood Veterans Program", "Hours": "Orientation 9:00 AM - 10:00 AM", "Phone": "(971) 901-7261", "Address": "1919 SE Belmont St, Portland, OR", "Website": "", "Email": "", "Description": "Housing and veteran services. Contact: Daniel Fuller (GPD).", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "Janus Youth Programs / Porch Light Shelter (16-24)", "Hours": "Screenings 9AM-5PM daily; Porch Light 8:45PM-8:45AM", "Phone": "(503) 432-3986", "Address": "1635 SW Alder St, Portland, OR 97205", "Website": "https://janusyouth.org/homeless-youth/", "Email": "", "Description": "Single point of entry for homeless youth ages 16-24 in Multnomah County.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "Lines for Life YouthLine (10-24)", "Hours": "24/7 (teens 4-10PM)", "Phone": "(877) 968-8491 / Text 'teenteen' to 839863", "Address": "Statewide", "Website": "https://theyouthline.org/", "Email": "teen2teen@linesforlife.org", "Description": "Peer-to-peer crisis and help line for youth ages 10-24.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "New Avenues for Youth (NAFY) (16-24)", "Hours": "Mon-Fri 9-10AM, 1-3PM, 3:30-6PM; Sat 1-3PM, 4-6:30PM", "Phone": "(971) 312-6846", "Address": "820 SW Oak St / 470 SE 165th Ave, Portland, OR", "Website": "https://newavenues.org/drop-in-day/", "Email": "", "Description": "Drop-in day services, meals, showers, case management, housing/education/job referrals.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "p;ear (15-24)", "Hours": "Tue-Fri 9:00 AM - 2:00 PM", "Phone": "(503) 228-6677", "Address": "338 NW 6th Ave, Portland, OR 97209", "Website": "https://www.pearmentor.org/what-we-do/", "Email": "", "Description": "Food, mentoring, art, education, recreation, job training.", "Status": "Active", "Last_Updated": "2026-12-18"}, {"Category": "Youth Services", "Sub_Area": "", "Provider_Name": "Portland Youth Builders (17-24)", "Hours": "Year-round enrollment", "Phone": "(503) 286-9350", "Address": "4816 SE 92nd Ave, Portland, OR 97266", "Website": "https://pybpdx.org/youth-build-program/", "Email": "apply@pybpdx.org", "Description": "High school completion, construction & IT vocational training, counseling.", "Status": "Active", "Last_Updated": "2026-12-18"}];
+    /*PROVIDERS_DATA_END*/
     /*PROVIDERS_DATA_END*/
 
+    const SUBAREA_ORDER = [
+      "SW Portland/Downtown",
+      "NW Portland/Downtown",
+      "North Portland",
+      "NE Portland",
+      "SE Portland",
+      "Gresham / East Portland / Fairview",
+      "All Areas"
+    ];
+
+    const state = {
+      query: "",
+      category: "",
+      quickFilter: "all",
+      forceExpand: null
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const quickChips = document.getElementById("quickChips");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const collapseAllBtn = document.getElementById("collapseAllBtn");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const resultSummary = document.getElementById("resultSummary");
+    const tocGrid = document.getElementById("tocGrid");
+    const tocSubareas = document.getElementById("tocSubareas");
+    const guideContent = document.getElementById("guideContent");
+    const heroStats = document.getElementById("heroStats");
+    const lastUpdatedText = document.getElementById("lastUpdatedText");
+    const searchDock = document.getElementById("searchDock");
+    const tocFab = document.getElementById("tocFab");
+    const tocEl = document.getElementById("toc");
+
     function slugify(str) {
-      return str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
     }
 
     function escapeHtml(s) {
       return String(s || "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function renderGuide(filterText = "") {
-      const q = filterText.trim().toLowerCase();
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function getQueryTokens(q) {
+      return q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    }
+
+    function highlightText(text, tokens) {
+      const safe = escapeHtml(text);
+      if (!tokens || tokens.length === 0) return safe;
+      const pattern = tokens.map(escapeRegExp).sort((a, b) => b.length - a.length).join("|");
+      if (!pattern) return safe;
+      const re = new RegExp(`(${pattern})`, "gi");
+      return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    function providerHaystack(p) {
+      return Object.values(p).join(" ").toLowerCase();
+    }
+
+    function is247(p) {
+      return /24\/7|24-hr|24 hour|24-hour/i.test(`${p.Hours} ${p.Description}`);
+    }
+
+    function isPetsAllowed(p) {
+      return /\bpets?\b/i.test(`${p.Provider_Name} ${p.Description}`) &&
+        !/pet food|animal services/i.test(`${p.Category} ${p.Provider_Name}`);
+    }
+
+    function matchesQuickFilter(p, filter) {
+      if (filter === "all") return true;
+      const text = providerHaystack(p);
+      switch (filter) {
+        case "24/7":
+          return is247(p);
+        case "walk-in":
+          return /walk[- ]?in|drop[- ]?in|walk[- ]?up|no referral|first[- ]come/i.test(text);
+        case "pets":
+          return /\bpets?\b/i.test(text);
+        case "meals":
+          return p.Category === "Food/Meals" || /hot meals?|free meals?|food pantry|groceries|food box/i.test(text);
+        case "crisis":
+          return /crisis|hotline|help line|helpline|suicide|988/i.test(text);
+        case "youth":
+          return p.Category === "Youth Services" || /\byouth\b|ages? 1[0-7]|13-23|14-35|15-24|16-24|17-24|teen/i.test(text);
+        case "lgbtq":
+          return /lgbtq|queer|trans|nonbinary|gender-affirming/i.test(text);
+        case "verify":
+          return (p.Status || "").toLowerCase() === "verify";
+        default:
+          return true;
+      }
+    }
+
+    function parsePhoneNumbers(phoneStr) {
+      if (!phoneStr) return [];
+      const matches = [];
+      const re = /(\(\d{3}\)\s*\d{3}[-\s]?\d{4}|\(\d{3}\)\s*\d{3}[-\s]?[A-Z]{4}|\b\d{3}[-\s]\d{3}[-\s]\d{4}\b)/gi;
+      let m;
+      while ((m = re.exec(phoneStr)) !== null) {
+        const display = m[1];
+        const digits = display.replace(/[^0-9A-Za-z]/g, "");
+        matches.push({ display, tel: digits });
+      }
+      if (matches.length === 0 && /\b211\b/.test(phoneStr)) {
+        matches.push({ display: "211", tel: "211" });
+      }
+      return matches;
+    }
+
+    function linkifyPhones(phoneStr, tokens) {
+      const safe = escapeHtml(phoneStr);
+      const re = /(\(\d{3}\)\s*\d{3}[-\s]?\d{4}|\(\d{3}\)\s*\d{3}[-\s]?[A-Z]{4}|\b\d{3}[-\s]\d{3}[-\s]\d{4}\b)/gi;
+      let out = safe.replace(re, match => {
+        const tel = match.replace(/[^0-9A-Za-z]/g, "");
+        return `<a class="inline-link" href="tel:${escapeHtml(tel)}">${highlightText(match, tokens)}</a>`;
+      });
+      if (!out.includes("href=\"tel:") && /\b211\b/.test(phoneStr)) {
+        out = out.replace(/\b211\b/, `<a class="inline-link" href="tel:211">211</a>`);
+      }
+      return out;
+    }
+
+    function isMappableAddress(addr) {
+      if (!addr) return false;
+      const lower = addr.toLowerCase();
+      if (/^(national|statewide|confidential|multiple|multnomah county|clackamas county|portland metro|portland,?\s*or|salem\s*\/)/i.test(lower.trim())) {
+        return false;
+      }
+      if (/delivery across/i.test(lower)) return false;
+      return /\d+|bridge|ave|st\b|blvd|rd\b|pkwy|hwy|dr\b/i.test(addr);
+    }
+
+    function mapsUrl(addr) {
+      const primary = addr.split("/")[0].replace(/\(.*?\)/g, "").trim();
+      const query = /portland|gresham|hillsboro|beaverton|tigard|vancouver|eugene|salem|gladstone|troutdale|oregon city|otis|\bor\b|\bwa\b/i.test(primary)
+        ? primary
+        : primary + ", Portland, OR";
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    function pulseTarget(el) {
+      if (!el) return;
+      el.classList.remove("jump-highlight");
+      void el.offsetWidth;
+      el.classList.add("jump-highlight");
+    }
+
+    function initMetadata() {
+      const categories = {};
+      let latestDate = "";
+      for (const p of PROVIDERS_DATA) {
+        const c = p.Category || "Other";
+        categories[c] = (categories[c] || 0) + 1;
+        if (p.Last_Updated && p.Last_Updated > latestDate) latestDate = p.Last_Updated;
+      }
+      const catNames = Object.keys(categories).sort((a, b) => a.localeCompare(b));
+
+      heroStats.innerHTML = `
+        <span class="stat-pill">${PROVIDERS_DATA.length} Community Resources</span>
+        <span class="stat-pill">${catNames.length} Categories</span>
+        <span class="stat-pill">Mobile Friendly</span>
+      `;
+
+      if (latestDate) {
+        lastUpdatedText.textContent = `Last updated: ${latestDate}`;
+      }
+
+      categoryFilter.innerHTML = `<option value="">All Categories (${PROVIDERS_DATA.length})</option>`;
+      for (const cat of catNames) {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${cat} (${categories[cat]})`;
+        categoryFilter.appendChild(opt);
+      }
+    }
+
+    function buildProviderCard(p, tokens, defaultOpen) {
+      const det = document.createElement("details");
+      det.className = "provider";
+      if (state.forceExpand === true || (state.forceExpand === null && defaultOpen)) {
+        det.open = true;
+      }
+
+      const badges = [];
+      if (p.Sub_Area) {
+        badges.push(`<span class="badge badge-area">${highlightText(p.Sub_Area, tokens)}</span>`);
+      }
+      if ((p.Status || "").toLowerCase() === "verify") {
+        badges.push(`<span class="badge badge-verify">&#9888; Check Status</span>`);
+      }
+      if (is247(p)) {
+        badges.push(`<span class="badge badge-247">24/7</span>`);
+      }
+      if (isPetsAllowed(p)) {
+        badges.push(`<span class="badge badge-pets">Pets Allowed</span>`);
+      }
+
+      const phones = parsePhoneNumbers(p.Phone);
+      const firstPhone = phones[0];
+      const mappable = isMappableAddress(p.Address);
+      const webUrl = p.Website && /^https?:\/\//i.test(p.Website) ? p.Website : "";
+
+      const rows = [];
+      if (p.Hours) {
+        rows.push(`
+          <li class="info-row">
+            <span class="info-label">Hours</span>
+            <span class="info-val">${highlightText(p.Hours, tokens)}</span>
+          </li>
+        `);
+      }
+      if (p.Phone) {
+        rows.push(`
+          <li class="info-row">
+            <span class="info-label">Phone</span>
+            <span class="info-val">${linkifyPhones(p.Phone, tokens)}</span>
+          </li>
+        `);
+      }
+      if (p.Address) {
+        const addrHtml = mappable
+          ? `${highlightText(p.Address, tokens)} <a class="inline-link" href="${escapeHtml(mapsUrl(p.Address))}" target="_blank" rel="noopener">Directions</a>`
+          : highlightText(p.Address, tokens);
+        rows.push(`
+          <li class="info-row">
+            <span class="info-label">Address</span>
+            <span class="info-val">${addrHtml}</span>
+          </li>
+        `);
+      }
+      if (p.Email) {
+        rows.push(`
+          <li class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-val"><a class="inline-link" href="mailto:${escapeHtml(p.Email)}">${highlightText(p.Email, tokens)}</a></span>
+          </li>
+        `);
+      }
+      if (webUrl) {
+        let shortHost = webUrl.replace(/^https?:\/\/(www\.)?/i, "");
+        if (shortHost.length > 48) shortHost = shortHost.slice(0, 45) + "...";
+        rows.push(`
+          <li class="info-row">
+            <span class="info-label">Website</span>
+            <span class="info-val"><a class="inline-link" href="${escapeHtml(webUrl)}" target="_blank" rel="noopener">${highlightText(shortHost, tokens)} &#8599;</a></span>
+          </li>
+        `);
+      }
+
+      const actions = [];
+      if (firstPhone) {
+        actions.push(`<a class="action-btn action-call" href="tel:${escapeHtml(firstPhone.tel)}">&#128222; Call ${escapeHtml(firstPhone.display)}</a>`);
+      }
+      if (mappable) {
+        actions.push(`<a class="action-btn action-map" href="${escapeHtml(mapsUrl(p.Address))}" target="_blank" rel="noopener">&#128205; Directions</a>`);
+      }
+      if (webUrl) {
+        actions.push(`<a class="action-btn action-web" href="${escapeHtml(webUrl)}" target="_blank" rel="noopener">Website &#8599;</a>`);
+      }
+
+      det.innerHTML = `
+        <summary>
+          <span class="summary-main">
+            <span class="summary-title">${highlightText(p.Provider_Name, tokens)}</span>
+            ${badges.length ? `<span class="summary-badges">${badges.join("")}</span>` : ""}
+          </span>
+          <span class="summary-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="provider-body">
+          ${rows.length ? `<ul class="info-list">${rows.join("")}</ul>` : ""}
+          ${p.Description ? `<p class="provider-desc">${highlightText(p.Description, tokens)}</p>` : ""}
+          ${actions.length ? `<div class="action-links">${actions.join("")}</div>` : ""}
+        </div>
+      `;
+      return det;
+    }
+
+    function renderGuide() {
+      const tokens = getQueryTokens(state.query);
+      const isFiltering = tokens.length > 0 || state.category !== "" || state.quickFilter !== "all";
+
+      clearSearchBtn.classList.toggle("visible", state.query.length > 0);
+      resetAllBtn.hidden = !isFiltering;
+
       const filtered = PROVIDERS_DATA.filter(p => {
-        if (!q) return true;
-        return Object.values(p).some(v => String(v).toLowerCase().includes(q));
+        if (state.category && p.Category !== state.category) return false;
+        if (!matchesQuickFilter(p, state.quickFilter)) return false;
+        if (tokens.length > 0) {
+          const hay = providerHaystack(p);
+          return tokens.every(t => hay.includes(t));
+        }
+        return true;
       });
 
+      // Group by category
       const groups = {};
       for (const p of filtered) {
         const cat = p.Category || "Other";
@@ -234,61 +1535,250 @@
         groups[cat].push(p);
       }
 
-      const tocGrid = document.getElementById("tocGrid");
-      const content = document.getElementById("guideContent");
-      tocGrid.innerHTML = "";
-      content.innerHTML = "";
+      const cats = Object.keys(groups).sort((a, b) => a.localeCompare(b));
 
-      const cats = Object.keys(groups);
+      if (isFiltering) {
+        resultSummary.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${PROVIDERS_DATA.length}</strong> resources across <strong>${cats.length}</strong> ${cats.length === 1 ? "category" : "categories"}`;
+      } else {
+        resultSummary.innerHTML = `Showing all <strong>${PROVIDERS_DATA.length}</strong> resources in <strong>${cats.length}</strong> categories`;
+      }
+
+      tocGrid.innerHTML = "";
+      tocSubareas.innerHTML = "";
+      tocSubareas.hidden = true;
+      guideContent.innerHTML = "";
+
       if (cats.length === 0) {
-        content.innerHTML = `<p class="meta">No resources matched "${escapeHtml(filterText)}". Try a different keyword.</p>`;
+        const msg = state.query
+          ? `No resources matched "${escapeHtml(state.query)}" with the active filters.`
+          : `No resources matched the selected filters.`;
+        guideContent.innerHTML = `
+          <div class="empty-state">
+            <h3>No matching resources found</h3>
+            <p>${msg}</p>
+            <button type="button" class="primary-btn" id="emptyResetBtn">Reset Search &amp; Filters</button>
+          </div>
+        `;
+        document.getElementById("emptyResetBtn").addEventListener("click", resetAll);
         return;
       }
 
+      // Build Table of Contents + Food/Meals Sub-areas
       for (const cat of cats) {
-        const id = "cat-" + slugify(cat);
+        const catId = "cat-" + slugify(cat);
         const link = document.createElement("a");
-        link.href = "#" + id;
-        link.textContent = `${cat} (${groups[cat].length})`;
+        link.className = "toc-link";
+        link.href = "#" + catId;
+        link.innerHTML = `<span>${escapeHtml(cat)}</span><span class="toc-count">${groups[cat].length}</span>`;
         tocGrid.appendChild(link);
+      }
 
-        const sec = document.createElement("section");
-        sec.className = "category-section";
-        sec.id = id;
-        sec.innerHTML = `
-          <div class="category-header">
-            <span>${escapeHtml(cat)}</span>
-            <a href="#top">↑ Top</a>
+      if (groups["Food/Meals"]) {
+        const foodSubs = {};
+        for (const p of groups["Food/Meals"]) {
+          const sa = p.Sub_Area || "All Areas";
+          if (!foodSubs[sa]) foodSubs[sa] = [];
+          foodSubs[sa].push(p);
+        }
+        const orderedSubs = Object.keys(foodSubs).sort((a, b) => {
+          const ia = SUBAREA_ORDER.indexOf(a);
+          const ib = SUBAREA_ORDER.indexOf(b);
+          if (ia === -1 && ib === -1) return a.localeCompare(b);
+          if (ia === -1) return 1;
+          if (ib === -1) return -1;
+          return ia - ib;
+        });
+
+        tocSubareas.hidden = false;
+        tocSubareas.innerHTML = `
+          <p class="toc-subareas-title">Food/Meals by Neighborhood:</p>
+          <div class="subarea-pills">
+            ${orderedSubs.map(sa => `
+              <a class="subarea-pill" href="#sub-${slugify(sa)}">
+                <span>${escapeHtml(sa)}</span>
+                <span class="sub-count">(${foodSubs[sa].length})</span>
+              </a>
+            `).join("")}
           </div>
         `;
+      }
 
-        for (const p of groups[cat]) {
-          const det = document.createElement("details");
-          det.className = "provider";
-          if (q) det.open = true;
+      // Auto-open categories & provider cards when actively searching/filtering
+      const openCategories = state.forceExpand === true || (state.forceExpand === null && isFiltering);
+      const autoOpen = isFiltering && filtered.length <= 25;
 
-          const badge = p.Status && p.Status.toLowerCase() === "verify"
-            ? `<span class="badge">Check Status</span>` : "";
-
-          det.innerHTML = `
-            <summary><span>${escapeHtml(p.Provider_Name)}${p.Sub_Area ? " — " + escapeHtml(p.Sub_Area) : ""}${badge}</span></summary>
-            <div class="provider-body">
-              ${p.Hours ? `<p><strong>Hours:</strong> ${escapeHtml(p.Hours)}</p>` : ""}
-              ${p.Phone ? `<p><strong>Phone:</strong> ${escapeHtml(p.Phone)}</p>` : ""}
-              ${p.Address ? `<p><strong>Address:</strong> ${escapeHtml(p.Address)}</p>` : ""}
-              ${p.Website ? `<p><strong>Website:</strong> <a href="${escapeHtml(p.Website)}" target="_blank" rel="noopener">${escapeHtml(p.Website)}</a></p>` : ""}
-              ${p.Email ? `<p><strong>Email:</strong> <a href="mailto:${escapeHtml(p.Email)}">${escapeHtml(p.Email)}</a></p>` : ""}
-              ${p.Description ? `<p>${escapeHtml(p.Description)}</p>` : ""}
-            </div>
-          `;
-          sec.appendChild(det);
+      // Render collapsible category accordions
+      for (const cat of cats) {
+        const catId = "cat-" + slugify(cat);
+        const sec = document.createElement("details");
+        sec.className = "category-section";
+        sec.id = catId;
+        if (openCategories) {
+          sec.open = true;
         }
-        content.appendChild(sec);
+
+        const summary = document.createElement("summary");
+        summary.className = "category-header";
+        summary.innerHTML = `
+          <span class="category-header-title">
+            <span>${escapeHtml(cat)}</span>
+            <span class="cat-badge">${groups[cat].length}</span>
+          </span>
+          <span class="category-header-actions">
+            <a class="back-toc-pill" href="#toc" aria-label="Back to Table of Contents from ${escapeHtml(cat)}">&uarr; TOC</a>
+            <span class="cat-toggle-icon" aria-hidden="true"></span>
+          </span>
+        `;
+        // Keep clicking "↑ TOC" inside <summary> from toggling the accordion
+        const tocPill = summary.querySelector(".back-toc-pill");
+        tocPill.addEventListener("click", e => {
+          e.stopPropagation();
+        });
+        sec.appendChild(summary);
+
+        const body = document.createElement("div");
+        body.className = "category-body";
+
+        const items = groups[cat];
+        const hasSubAreas = items.some(p => (p.Sub_Area || "").trim() !== "");
+
+        if (hasSubAreas) {
+          const subGroups = {};
+          for (const p of items) {
+            const sa = p.Sub_Area || "All Areas";
+            if (!subGroups[sa]) subGroups[sa] = [];
+            subGroups[sa].push(p);
+          }
+          const orderedSubs = Object.keys(subGroups).sort((a, b) => {
+            const ia = SUBAREA_ORDER.indexOf(a);
+            const ib = SUBAREA_ORDER.indexOf(b);
+            if (ia === -1 && ib === -1) return a.localeCompare(b);
+            if (ia === -1) return 1;
+            if (ib === -1) return -1;
+            return ia - ib;
+          });
+
+          for (const sa of orderedSubs) {
+            const subSec = document.createElement("div");
+            subSec.className = "subarea-section";
+            subSec.id = "sub-" + slugify(sa);
+            subSec.innerHTML = `
+              <div class="subarea-header">
+                <h3>${escapeHtml(sa)} (${subGroups[sa].length})</h3>
+                <a href="#toc">&uarr; Table of Contents</a>
+              </div>
+            `;
+            for (const p of subGroups[sa]) {
+              subSec.appendChild(buildProviderCard(p, tokens, autoOpen));
+            }
+            body.appendChild(subSec);
+          }
+        } else {
+          for (const p of items) {
+            body.appendChild(buildProviderCard(p, tokens, autoOpen));
+          }
+        }
+
+        const footer = document.createElement("div");
+        footer.className = "section-footer";
+        footer.innerHTML = `<a href="#toc">&uarr; Back to Table of Contents</a>`;
+        body.appendChild(footer);
+
+        sec.appendChild(body);
+        guideContent.appendChild(sec);
       }
     }
 
-    document.getElementById("searchInput").addEventListener("input", e => renderGuide(e.target.value));
+    function resetAll() {
+      state.query = "";
+      state.category = "";
+      state.quickFilter = "all";
+      state.forceExpand = null;
+      searchInput.value = "";
+      categoryFilter.value = "";
+      quickChips.querySelectorAll(".chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.filter === "all");
+      });
+      renderGuide();
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", e => {
+      state.query = e.target.value;
+      state.forceExpand = null;
+      renderGuide();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.query = "";
+      state.forceExpand = null;
+      searchInput.value = "";
+      searchInput.focus();
+      renderGuide();
+    });
+
+    categoryFilter.addEventListener("change", e => {
+      state.category = e.target.value;
+      state.forceExpand = null;
+      renderGuide();
+    });
+
+    quickChips.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.quickFilter = btn.dataset.filter;
+      state.forceExpand = null;
+      quickChips.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderGuide();
+    });
+
+    expandAllBtn.addEventListener("click", () => {
+      state.forceExpand = true;
+      guideContent.querySelectorAll("details.category-section").forEach(d => { d.open = true; });
+      guideContent.querySelectorAll("details.provider").forEach(d => { d.open = true; });
+    });
+
+    collapseAllBtn.addEventListener("click", () => {
+      state.forceExpand = false;
+      guideContent.querySelectorAll("details.provider").forEach(d => { d.open = false; });
+      guideContent.querySelectorAll("details.category-section").forEach(d => { d.open = false; });
+    });
+
+    resetAllBtn.addEventListener("click", resetAll);
+
+    // Auto-expand target category accordion & pulse highlight when jumping via internal anchors
+    document.addEventListener("click", e => {
+      const link = e.target.closest('a[href^="#cat-"], a[href^="#sub-"], a[href="#toc"]');
+      if (!link) return;
+      const id = link.getAttribute("href").slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      if (id.startsWith("cat-") && target.tagName === "DETAILS") {
+        target.open = true;
+      } else if (id.startsWith("sub-")) {
+        const parentCat = target.closest("details.category-section");
+        if (parentCat) parentCat.open = true;
+      }
+
+      setTimeout(() => pulseTarget(target), 260);
+    });
+
+    // Show floating TOC button & dock shadow on scroll
+    function onScroll() {
+      const dockRect = searchDock.getBoundingClientRect();
+      searchDock.classList.toggle("scrolled", dockRect.top <= 0 && window.scrollY > 180);
+
+      const tocRect = tocEl.getBoundingClientRect();
+      tocFab.classList.toggle("visible", tocRect.bottom < 40);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Initialize
+    initMetadata();
     renderGuide();
+    onScroll();
   </script>
 </body>
 </html>
